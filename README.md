@@ -56,6 +56,18 @@ Dokploy를 중심으로 서버 관리자에게 받을 준비, 앱·GitHub 연결
 
 [내 상태로 찾는 자가진단](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_4주차_실습하다_막혔을때_해결안내.html#self-check)에서 컴퓨터·증상을 고르면 해결 문장이 나옵니다. 컴퓨터 유즈·Aside 명령·스킬·인증과 Git을 구분하고, 폴더·커밋·푸시·배포의 차이도 설명합니다.
 
+### 앞선 안내서 웹 페이지
+
+처음에 Markdown 링크로 게시했던 안내서를 읽기 쉬운 웹 페이지로 옮겼습니다. 회색 상자마다 「문장 복사」가 있고, 내용은 같은 이름의 `.md` 원문이 기준입니다.
+
+- [기본실습 #1 — 말로 만드는 나만의 웹사이트·웹앱](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_기본실습_1_말로_만드는_웹앱_웹사이트.html)
+- [심화실습 #1 — 내 웹앱을 GitHub Pages로](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_심화실습_1_내웹앱을_GitHub_Pages로.html)
+- [기본실습 #2 — 필요한 것을 요구사항 정의서로](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_기본실습_2_필요한_것을_요구사항_정의서로.html)
+- [심화실습 #2 — 녹음하면 알아서 정리하는 내 비서 만들기](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_심화실습_2_녹음하면_알아서_정리하는_내_비서_만들기.html)
+- [심화실습 #3 — AI 비서가 말하게 하기](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_심화실습_3_AI_비서가_말하게_하기.html)
+- [3주차 사전준비 안내서 — ChatGPT 앱과 Aside 브라우저 준비하기](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_3주차_사전준비_안내서.html)
+- [부록 — 내 컴퓨터 정리하기(Windows PC 정리·최적화)](https://aiautomationstudy.github.io/study_exercises/3기/실습/3기_부록_내_컴퓨터_정리하기_Windows_PC_정리_최적화.html)
+
 ## 동국대 AI 특강
 
 2회차(10월 15일): [내 웹앱 만들기 실습 안내](https://aiautomationstudy.github.io/study_exercises/동국대/학사_특강/2회차_웹앱만들기_실습안내.html)

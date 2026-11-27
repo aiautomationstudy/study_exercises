@@ -1,5 +1,12 @@
 # study_exercises
 
+## 조경 홈페이지 이미지 제작·편집 안내서
+
+[웹에서 읽기 — 조경 홈페이지 이미지 만들고 고치기](https://aiautomationstudy.github.io/study_exercises/landscaping-image-guide/조경_이미지_제작_편집_안내서.html)
+
+ChatGPT 앱(Codex)으로 홈페이지를 만든 분이 배너를 새로 만들고, 연습 사진에서 잎 한 장만 고쳐 보는 안내서입니다. 배경색만 바꾸는 법과 Higgsfield·Midjourney를 써 볼 때의 기준도 담았습니다.
+[Markdown 원문](landscaping-image-guide/조경_이미지_제작_편집_안내서.md)
+
 ## 도움님을 위한 고급 AI 활용 안내서
 
 [웹에서 읽기 — 도움님을 위한 고급 AI 활용 안내서](https://aiautomationstudy.github.io/study_exercises/도움님/도움님을_위한_고급_AI_활용_안내서.html)

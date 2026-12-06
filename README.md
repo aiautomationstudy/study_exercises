@@ -1,5 +1,12 @@
 # study_exercises
 
+## 동국대 교육대학원 특강 — AI 에이전트에게 일 맡기기
+
+[웹에서 읽기 — AI 에이전트에게 일 맡기기, 네 걸음 안내서](https://aiautomationstudy.github.io/study_exercises/동국대/대학원_특강/)
+
+2026년 12월 8일 특강을 따라 하는 안내서입니다. Claude 앱(Code 화면) 또는 ChatGPT 앱(Codex) 설치, 「권한 무시」와 「전체 액세스」 설정, Aside 브라우저 연결, 컴퓨터 사용(Computer Use), 그리고 강의의 네 걸음(폴더 하나에 일 하나, 세컨드 브레인, 고칠 때마다 규칙 한 줄, 예약)을 붙여 넣는 글과 함께 담았습니다.
+[Markdown 원문](동국대/대학원_특강/AI에게_일_맡기기_네_걸음_안내서.md)
+
 ## 조경 홈페이지 이미지 제작·편집 안내서
 
 [웹에서 읽기 — 조경 홈페이지 이미지 만들고 고치기](https://aiautomationstudy.github.io/study_exercises/landscaping-image-guide/조경_이미지_제작_편집_안내서.html)

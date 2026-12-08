@@ -1,5 +1,12 @@
 # study_exercises
 
+## 3.5기 실습 — 녹음 비서 업그레이드
+
+[웹에서 읽기 — 3.5기 실습, 녹음 비서 업그레이드](https://aiautomationstudy.github.io/study_exercises/3.5기/3.5기_실습_녹음비서_업그레이드.html)
+
+3기 심화실습 #2(녹음 비서)와 #3(말하는 비서)을 하나로 합쳐서 고친 안내서입니다. 받아쓰기 프로그램을 Cohere Transcribe 2 Nano로 바꿨습니다. 이미 만든 분과 처음 하는 분, Claude 앱과 ChatGPT 앱을 쓰는 분이 모두 같은 상자로 따라 합니다.
+[Markdown 원문](3.5기/3.5기_실습_녹음비서_업그레이드.md)
+
 ## 동국대 교육대학원 특강 — AI 에이전트에게 일 맡기기
 
 [웹에서 읽기 — AI 에이전트에게 일 맡기기, 네 걸음 안내서](https://aiautomationstudy.github.io/study_exercises/동국대/대학원_특강/)

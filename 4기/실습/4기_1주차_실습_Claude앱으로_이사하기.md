@@ -413,19 +413,22 @@ Aside 오류가 나도 로그인 문제라고 단정하지 말고 오류 원문�
 1. 내 컴퓨터가 Windows인지 Mac인지, 프로세서가 x64인지 arm64인지 확인해 줘.
 2. Git(Windows만): git --version 으로 확인해. 없으면 설치하기 전에 먼저 나에게 「곧 Windows 확인 창이 뜹니다. 「예」를 눌러 주세요」라고 알리고, PowerShell에서 아래 명령으로 설치해. 설치 뒤 "C:\Program Files\Git\cmd\git.exe" --version 으로 확인해. 내가 확인 창을 취소해서 실패하면 다시 시도하지 말고 Git은 건너뛰어. winget 명령이 없다고 나오면 Git은 건너뛰고 끝에 알려 줘. Mac이면 Git은 건너뛰어.
    winget install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements
-3. Aside 브라우저: Windows는 "$env:LOCALAPPDATA\Aside\Application\Aside.exe", Mac은 /Applications/Aside.app 이 있으면 이미 설치된 거야. 없을 때만 설치해.
+3. Aside 브라우저: 이미 설치돼 있는지 먼저 확인해. 컴퓨터마다 설치된 곳이 달라. Windows는 PowerShell에서 아래 세 곳을 모두 보고, 설치된 프로그램 목록(레지스트리 Uninstall 항목, HKCU와 HKLM 둘 다)에서 이름이 Aside인 것도 찾아. 하나라도 있으면 이미 설치된 거야. Mac은 /Applications/Aside.app 이 있으면 이미 설치된 거야. 이미 있으면 다시 설치하지 말고, 찾은 위치를 기억해 뒀다가 끝에 알려 줘. 어디에도 없을 때만 설치해.
+   - "$env:LOCALAPPDATA\Aside\Application\Aside.exe"
+   - "$env:ProgramFiles\Aside\Application\Aside.exe"
+   - "${env:ProgramFiles(x86)}\Aside\Application\Aside.exe"
    - https://aside.com/download 페이지에서 내 컴퓨터에 맞는 설치 파일 주소(https://releases.aside.com/ 으로 시작)를 찾아 내려받아.
    - Windows: AsideInstaller-(버전)-win-x64.exe 또는 win-arm64.exe. 실행하기 전에 Get-AuthenticodeSignature 로 서명이 Valid이고 서명자가 맨 아래 [Aside 서명자]의 Windows 줄과 같은지 확인해. 맞을 때만 실행해.
    - Mac: Aside-(버전)-arm64.dmg 또는 x64.dmg. 디스크 이미지를 열어 Aside.app 의 서명을 codesign --verify --deep --strict 와 spctl -a -vv 로 확인해. spctl 결과가 accepted 이고 origin 이 맨 아래 [Aside 서명자]의 Mac 줄과 같을 때만 /Applications 에 복사하고, 디스크 이미지는 꺼내.
    - 설치가 끝나면 Aside를 열어 둬. Aside 로그인은 내가 할 거야.
 4. aside 명령(Aside CLI)이 있는지 확인해 줘. 없으면 Aside 공식 설치 명령으로 설치해.
-   - Windows: PowerShell에서 Test-Path "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 확인하고, 없으면 맨 아래 [Windows 설치 명령]을 그대로 실행해. 설치 직후 aside 라고만 쳐서 안 잡히면 전체 경로 "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 실행해.
+   - Windows: PowerShell에서 Get-Command aside 와 Test-Path "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 확인하고, 둘 다 없으면 맨 아래 [Windows 설치 명령]을 그대로 실행해. 설치 직후 aside 라고만 쳐서 안 잡히면 전체 경로 "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 실행해.
    - Mac: 터미널에서 command -v aside 로 확인하고, 없으면 curl -fsSL https://releases.aside.com/install.sh | bash 로 설치해.
 5. aside update(안 되면 aside --update)와 aside guide 를 실행해 읽어 줘.
 6. aside skills install --target claude-code 로 aside-browser 스킬을 설치해 줘(이미 있으면 그대로 둬). 실제 SKILL.md 위치를 확인해 줘.
 7. 내 전역 지침 파일(Windows는 %USERPROFILE%\.claude\CLAUDE.md, Mac은 ~/.claude/CLAUDE.md)을 찾아, 원래 내용은 그대로 두고 아래 규칙이 없으면 덧붙여 줘. 예전에 넣은 Aside 규칙이 있으면 겹치지 않게 이 문장으로 정리해 줘.
    "웹사이트를 열고 읽고 입력하는 웹 작업은 Aside(aside CLI와 aside-browser 스킬)로 한다. 쓰기 전에 aside update(또는 aside --update)와 aside guide 를 실행해 읽는다. 내가 aside repl로 직접 읽고 클릭하며, aside exec처럼 Aside 안의 AI에게 일을 넘기는 명령은 쓰지 않는다. 사용자의 마우스와 키보드, 사용자가 보고 있는 창과 탭은 건드리지 않는다. 로그인이나 인증처럼 사람이 할 화면은 Aside 탭에 띄워 두고 닫지 않은 채 「사람 차례: [탭 제목] 탭에서 [할 일]」로 알린다. Aside가 안 되면 다른 브라우저로 바꾸지 말고 오류 원문과 함께 알린다. 단, Aside CLI를 설치하거나 업데이트할 때는 Aside 공식 주소(releases.aside.com, docs.aside.com)에서 내려받아도 된다."
-8. 끝나면 다섯 줄로 알려 줘. ① Git ② Aside 브라우저 ③ aside 명령 — 셋 다 「새로 설치함」, 「이미 있었음」, 「건너뜀(Mac)」 가운데 하나로 ④ 스킬 위치 ⑤ 규칙을 적은 파일. Aside 브라우저를 새로 설치했으면 「Aside 창에서 로그인해 주세요」라고 알려 줘. 그리고 Claude 앱을 완전히 껐다 켜라고 알려 줘. 아직 웹사이트는 열지 마.
+8. 끝나면 다섯 줄로 알려 줘. ① Git ② Aside 브라우저 ③ aside 명령 — 셋 다 「새로 설치함」, 「이미 있었음(위치)」, 「건너뜀(Mac)」 가운데 하나로 ④ 스킬 위치 ⑤ 규칙을 적은 파일. Aside 브라우저를 새로 설치했으면 「Aside 창에서 로그인해 주세요」라고 알려 줘. 그리고 Claude 앱을 완전히 껐다 켜라고 알려 줘. 아직 웹사이트는 열지 마.
 
 [Aside 서명자]
 Windows: CN=AT YOUR SIDE INC, O=AT YOUR SIDE INC, L=San Francisco, S=California, C=US

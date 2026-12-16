@@ -409,10 +409,10 @@ AI가 일하는 곳은 두 군데입니다. **내 컴퓨터**와 **클라우드*
 
 1. Aside가 있는 분은 Aside를 **켜 둔 채로** Claude 앱으로 옵니다. 없는 분은 그냥 옵니다.
 2. 「새로 만들기」를 누르고, 권한이 「권한 무시」인지 봅니다.
-3. 아래 상자를 보냅니다. 글이 계속 올라오는 것은 AI가 일하는 중입니다. **5~15분** 기다립니다. 설치할 것이 많을수록 오래 걸립니다.
+3. 아래 상자를 보냅니다. 글이 계속 올라오는 것은 AI가 일하는 중입니다. **5~15분** 기다립니다. 설치할 것이 많을수록 오래 걸립니다. 설치하는 동안 검은 창이나 파란 창이 하나 열리는데, 닫지 말고 그대로 둡니다.
 4. AI가 다섯 줄로 결과를 알려 주면 [앱을 완전히 껐다 켭니다](#restart).
 
-> **Windows는 Git을 설치할 때 확인 창이 한 번 뜹니다.** 화면이 어두워지며 「이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?」가 뜨면, **AI가 「곧 Windows 확인 창이 뜹니다」라고 말한 뒤라면 「예」**를 누릅니다. 아무것도 시키지 않았는데 뜨면 「아니요」를 누릅니다.
+> **Windows는 확인 창이 한두 번 뜹니다.** Git을 설치할 때 한 번, Aside를 설치할 때 한 번입니다. 화면이 어두워지며 「이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?」라고 묻습니다. **AI가 「Windows 확인 창이 뜹니다」라고 말한 뒤이고, 게시자가 Git이나 AT YOUR SIDE INC이면 「예」**를 누릅니다. 창이 안 보이면 작업 표시줄에서 깜빡이는 방패 모양을 누릅니다. 아무것도 시키지 않았는데 뜨면 「아니요」를 누릅니다.
 
 **▶ 상자 2번 — 필요한 프로그램 설치하고 Claude 앱과 Aside 잇기**
 
@@ -423,47 +423,84 @@ AI가 일하는 곳은 두 군데입니다. **내 컴퓨터**와 **클라우드*
 이미 있는 프로그램은 다시 설치하지 말고 그대로 둬. 설치 파일은 아래에 적은 공식 주소에서만 받고, 서명 확인을 빼거나 보안을 끄지 마.
 Aside 오류가 나도 로그인 문제라고 단정하지 말고 오류 원문을 보여 줘. Aside 로그아웃, 결제, Aside 안의 AI 계정 연결은 요구하지 마.
 1. 내 컴퓨터가 Windows인지 Mac인지, 프로세서가 x64인지 arm64인지 확인해 줘.
-2. Git(Windows만): git --version 으로 확인해. 없으면 설치하기 전에 먼저 나에게 「곧 Windows 확인 창이 뜹니다. 「예」를 눌러 주세요」라고 알리고, PowerShell에서 아래 명령으로 설치해. 설치 뒤 "C:\Program Files\Git\cmd\git.exe" --version 으로 확인해. 내가 확인 창을 취소해서 실패하면 다시 시도하지 말고 Git은 건너뛰어. winget 명령이 없다고 나오면 Git은 건너뛰고 끝에 알려 줘. Mac이면 Git은 건너뛰어.
-   winget install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements
-3. Aside 브라우저: 이미 설치돼 있는지 먼저 확인해. 컴퓨터마다 설치된 곳이 달라. Windows는 PowerShell에서 아래 세 곳을 모두 보고, 설치된 프로그램 목록(레지스트리 Uninstall 항목, HKCU와 HKLM 둘 다)에서 이름이 Aside인 것도 찾아. 하나라도 있으면 이미 설치된 거야. Mac은 /Applications/Aside.app 이 있으면 이미 설치된 거야. 이미 있으면 다시 설치하지 말고, 찾은 위치를 기억해 뒀다가 끝에 알려 줘. 어디에도 없을 때만 설치해.
-   - "$env:LOCALAPPDATA\Aside\Application\Aside.exe"
-   - "$env:ProgramFiles\Aside\Application\Aside.exe"
-   - "${env:ProgramFiles(x86)}\Aside\Application\Aside.exe"
-   - https://aside.com/download 페이지에서 내 컴퓨터에 맞는 설치 파일 주소(https://releases.aside.com/ 으로 시작)를 찾아 내려받아.
-   - Windows: AsideInstaller-(버전)-win-x64.exe 또는 win-arm64.exe. 실행하기 전에 Get-AuthenticodeSignature 로 서명이 Valid이고 서명자가 맨 아래 [Aside 서명자]의 Windows 줄과 같은지 확인해. 맞을 때만 실행해.
-   - Mac: Aside-(버전)-arm64.dmg 또는 x64.dmg. 디스크 이미지를 열어 Aside.app 의 서명을 codesign --verify --deep --strict 와 spctl -a -vv 로 확인해. spctl 결과가 accepted 이고 origin 이 맨 아래 [Aside 서명자]의 Mac 줄과 같을 때만 /Applications 에 복사하고, 디스크 이미지는 꺼내.
-   - 설치가 끝나면 Aside를 열어 둬. Aside 로그인은 내가 할 거야.
-4. aside 명령(Aside CLI)이 있는지 확인해 줘. 없으면 Aside 공식 설치 명령으로 설치해.
-   - Windows: PowerShell에서 Get-Command aside 와 Test-Path "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 확인하고, 둘 다 없으면 맨 아래 [Windows 설치 명령]을 그대로 실행해. 설치 직후 aside 라고만 쳐서 안 잡히면 전체 경로 "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe" 로 실행해.
-   - Mac: 터미널에서 command -v aside 로 확인하고, 없으면 curl -fsSL https://releases.aside.com/install.sh | bash 로 설치해.
+2. Windows: 설치 프로그램을 이 앱 안에서 바로 실행하지 마. 그러면 Windows가 설치 내용을 이 앱 안에 가둬서 Aside 설치가 실패해. 먼저 아래 세 가지가 있는지 확인하고, 하나라도 없으면 맨 아래 [Windows 설치 방법]대로 한 번에 설치해. 셋 다 있으면 설치는 건너뛰고 5번으로 가.
+   - Git: git --version, 또는 "C:\Program Files\Git\cmd\git.exe"
+   - Aside 브라우저: $env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)} 아래의 Aside\Application\Aside.exe 세 곳
+   - aside 명령: Get-Command aside, 또는 "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe". 설치 직후 aside 라고만 쳐서 안 잡히면 이 전체 경로로 실행해.
+3. Mac의 Aside 브라우저: /Applications/Aside.app 이 있으면 그대로 둬. 없으면 https://aside.com/download 페이지에서 내 프로세서에 맞는 Aside-(버전)-arm64.dmg 또는 x64.dmg 주소(https://releases.aside.com/ 으로 시작)를 찾아 내려받아. 디스크 이미지를 열어 Aside.app 의 서명을 codesign --verify --deep --strict 와 spctl -a -vv 로 확인하고, spctl 결과가 accepted 이고 origin 이 "Developer ID Application: At Inc. (8CPD4K4TBB)" 일 때만 /Applications 에 복사해. 디스크 이미지는 꺼내. Git은 건너뛰어.
+4. Mac의 aside 명령: command -v aside 로 확인하고, 없으면 curl -fsSL https://releases.aside.com/install.sh | bash 로 설치해. 설치가 끝나면 Windows든 Mac이든 Aside를 열어 둬. Aside 로그인은 내가 할 거야.
 5. aside update(안 되면 aside --update)와 aside guide 를 실행해 읽어 줘.
 6. aside skills install --target claude-code 로 aside-browser 스킬을 설치해 줘(이미 있으면 그대로 둬). 실제 SKILL.md 위치를 확인해 줘.
 7. 내 전역 지침 파일(Windows는 %USERPROFILE%\.claude\CLAUDE.md, Mac은 ~/.claude/CLAUDE.md)을 찾아, 원래 내용은 그대로 두고 아래 규칙이 없으면 덧붙여 줘. 예전에 넣은 Aside 규칙이 있으면 겹치지 않게 이 문장으로 정리해 줘.
    "웹사이트를 열고 읽고 입력하는 웹 작업은 Aside(aside CLI와 aside-browser 스킬)로 한다. 쓰기 전에 aside update(또는 aside --update)와 aside guide 를 실행해 읽는다. 내가 aside repl로 직접 읽고 클릭하며, aside exec처럼 Aside 안의 AI에게 일을 넘기는 명령은 쓰지 않는다. 사용자의 마우스와 키보드, 사용자가 보고 있는 창과 탭은 건드리지 않는다. 로그인이나 인증처럼 사람이 할 화면은 Aside 탭에 띄워 두고 닫지 않은 채 「사람 차례: [탭 제목] 탭에서 [할 일]」로 알린다. Aside가 안 되면 다른 브라우저로 바꾸지 말고 오류 원문과 함께 알린다. 단, Aside CLI를 설치하거나 업데이트할 때는 Aside 공식 주소(releases.aside.com, docs.aside.com)에서 내려받아도 된다."
 8. 끝나면 다섯 줄로 알려 줘. ① Git ② Aside 브라우저 ③ aside 명령 — 셋 다 「새로 설치함」, 「이미 있었음(위치)」, 「건너뜀(Mac)」 가운데 하나로 ④ 스킬 위치 ⑤ 규칙을 적은 파일. Aside 브라우저를 새로 설치했으면 「Aside 창에서 로그인해 주세요」라고 알려 줘. 그리고 Claude 앱을 완전히 껐다 켜라고 알려 줘. 아직 웹사이트는 열지 마.
 
-[Aside 서명자]
-Windows: CN=AT YOUR SIDE INC, O=AT YOUR SIDE INC, L=San Francisco, S=California, C=US
-Mac: Developer ID Application: At Inc. (8CPD4K4TBB)
+[Windows 설치 방법]
+① 폴더 %USERPROFILE%\Downloads\aside-setup 을 만들고, 아래 install.ps1 과 install.cmd 를 글자 그대로 저장해.
+② 나에게 「곧 파란 창이나 검은 창이 열리고, Windows 확인 창이 한두 번 뜹니다. 게시자가 Git이나 AT YOUR SIDE INC이면 「예」를 눌러 주세요. 열린 창은 닫지 마세요」라고 먼저 알려 줘.
+③ explorer.exe "$env:USERPROFILE\Downloads\aside-setup\install.cmd" 로 실행해. 꼭 explorer.exe 로 열어야 앱 바깥에서 설치돼.
+④ 같은 폴더의 result.txt 에 DONE 줄이 나올 때까지 10초마다 확인해(최대 15분). FAIL 줄이 보여도 DONE이 나올 때까지 기다려. 다 끝났는데 FAIL 줄이 있으면 그 줄을 그대로 보여 주고, 네 마음대로 다른 방법을 쓰지 마.
 
-[Windows 설치 명령 — 출처 https://docs.aside.com/help/developers]
+install.cmd:
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"
+
+install.ps1:
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$installer = Join-Path $env:TEMP 'aside-install.ps1'
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+$log = Join-Path $PSScriptRoot 'result.txt'
 $publisher = 'CN=AT YOUR SIDE INC, O=AT YOUR SIDE INC, L=San Francisco, S=California, C=US'
-Invoke-WebRequest -UseBasicParsing -Uri https://releases.aside.com/install.ps1 -OutFile $installer
-$signature = Get-AuthenticodeSignature -LiteralPath $installer
-if ($signature.Status -ne 'Valid' -or $null -eq $signature.SignerCertificate -or $signature.SignerCertificate.Subject -ne $publisher -or $null -eq $signature.TimeStamperCertificate) {
-  throw "Aside CLI installer signature verification failed ($($signature.Status): $($signature.StatusMessage))."
+function Log($m) { Add-Content -Path $log -Value $m; Write-Host $m }
+function Check($f) {
+  $s = Get-AuthenticodeSignature -LiteralPath $f
+  if ($s.Status -ne 'Valid' -or $null -eq $s.TimeStamperCertificate -or $s.SignerCertificate.Subject -ne $publisher) { throw "signature check failed: $f ($($s.Status))" }
 }
-& $installer
+function FindAside { @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}) | ForEach-Object { "$_\Aside\Application\Aside.exe" } | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+Set-Content -Path $log -Value 'START'
+try {
+  $git = 'C:\Program Files\Git\cmd\git.exe'
+  if ((Test-Path $git) -or (Get-Command git -ErrorAction SilentlyContinue)) { Log 'GIT already' }
+  else {
+    winget install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements
+    if (Test-Path $git) { Log 'GIT installed' } else { Log "GIT FAIL winget exit $LASTEXITCODE" }
+  }
+} catch { Log "GIT FAIL $_" }
+try {
+  $exe = FindAside
+  if ($exe) { Log "ASIDE already $exe" }
+  else {
+    $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
+    $page = (Invoke-WebRequest -UseBasicParsing -Uri 'https://aside.com/download').Content
+    $url = [regex]::Match($page, "https://releases\.aside\.com/[\w./-]+AsideInstaller-[\d.]+-win-$arch\.exe").Value
+    if (-not $url) { throw 'installer link not found' }
+    $setup = Join-Path $PSScriptRoot "AsideInstaller-$arch.exe"
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $setup
+    Check $setup
+    Start-Process -FilePath $setup
+    for ($i = 0; $i -lt 120 -and -not $exe; $i++) { Start-Sleep 5; $exe = FindAside }
+    if ($exe) { Log "ASIDE installed $exe" } else { Log 'ASIDE FAIL Aside.exe not found after 10 minutes' }
+  }
+} catch { Log "ASIDE FAIL $_" }
+try {
+  $cli = "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe"
+  if (Test-Path $cli) { Log 'CLI already' }
+  else {
+    $installer = Join-Path $PSScriptRoot 'aside-install.ps1'
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://releases.aside.com/install.ps1' -OutFile $installer
+    Check $installer
+    & $installer
+    if (Test-Path $cli) { Log 'CLI installed' } else { Log 'CLI FAIL aside.exe not found' }
+  }
+} catch { Log "CLI FAIL $_" }
+Log 'DONE'
 ```
 
 ### Aside를 처음 설치한 분 — 로그인은 내가 합니다
 
 AI가 「Aside 창에서 로그인해 주세요」라고 하면, 열려 있는 Aside 창에서 이렇게 합니다. 3기에 Aside를 쓰던 분은 건너뜁니다.
 
-1. **AI 앱에 쓰는 것과 같은 구글 계정**으로 계정을 만들고 로그인합니다.
+1. **「Google로 계속하기」**를 누르고, **AI 앱에 쓰는 것과 같은 구글 계정**으로 로그인합니다.
 2. 다른 브라우저의 데이터를 가져올지, 비밀번호 관리자를 쓸지 묻는 화면은 **「Skip」**으로 넘깁니다.
 3. Aside 화면은 영어입니다. **Aside 결제와, 설정의 Models → Providers 연결은 하지 않습니다.** 우리는 Claude 앱이 Aside를 직접 움직이게 합니다.
 4. 로그인이 끝나면 Aside는 켜 둔 채로 Claude 앱을 [완전히 껐다 켜고](#restart) 3단계로 갑니다.
@@ -1047,6 +1084,7 @@ Claude 웹으로 옮기려고 해. 아래를 해 줘. 원래 파일은 고치지
 | 새로 만들 때 「권한 무시」 표시가 없습니다 | 폴더가 `내창고`인지 봅니다. 다른 폴더는 따로 골라야 합니다. `+` → 「권한 모드」 → 「권한 무시」를 다시 고릅니다 |
 | 「Git이 필요합니다」, 「이 컴퓨터에서 Git이 작동하지 않음」 | Windows는 Claude에게 「Git이 있는지 보고, 없으면 winget install --id Git.Git -e --silent 로 설치해 줘. Windows 확인 창이 뜨기 전에 먼저 알려 줘」라고 보냅니다. 확인 창에서 「예」를 누르고, 끝나면 앱을 [완전히 껐다 켭니다](#restart) |
 | Windows에서 앱이 설치되지 않거나 너무 느립니다 | Windows 10 이상인지 봅니다(시작 → 설정 → 시스템 → 정보). 오래된 컴퓨터면 [웹](#web)으로 하세요. 직장 컴퓨터는 직장에서 설치를 막아 두었을 수 있습니다 |
+| Windows에서 Aside 설치가 「시작 오류」로 멈췄습니다 | 12월 16일 저녁 6시 반 전에 복사한 상자 2번에서 나는 오류입니다. 오류 창을 닫고, 이 안내서를 새로고침해서 지금 있는 상자 2번을 다시 복사해 새 작업에서 보냅니다 |
 | Aside 연결이 안 됩니다 | Aside가 켜져 있는지 봅니다. 상자 2번을 새 작업에서 한 번 더 보내고, 앱을 완전히 껐다 켠 뒤 상자 3번으로 확인합니다. 그래도 안 되면 오류 화면을 캡처해 Q&A에 올리고(계정, 인증번호, 파일 이름처럼 남에게 보이면 안 되는 곳은 가립니다), 채팅에 「Aside 보류」라고 남기고 4단계로 넘어갑니다 |
 | 4단계에서 ChatGPT 쪽 파일이 「없음」으로 나옵니다 | 3기에 그 실습을 안 했거나, 다른 컴퓨터에서 했을 수 있습니다. 다른 컴퓨터에서 했으면 그 컴퓨터에서 4단계를 합니다. 없으면 [4단계 B](#step4b)로 |
 | 5단계에서 내 규칙이 안 보입니다 | 앱을 완전히 껐다 켰는지 봅니다. 그래도 없으면 「전역 지침 파일 CLAUDE.md 를 열어 내용을 보여 줘」라고 해서 규칙이 들어갔는지 봅니다 |

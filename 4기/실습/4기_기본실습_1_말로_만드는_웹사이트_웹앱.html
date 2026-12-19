@@ -97,11 +97,18 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <ol>
 <li>Claude 앱을 열고 왼쪽 위 <code>&lt;/&gt;</code> 모양을 눌러 <strong>「Code」 화면</strong>으로 갑니다.</li>
 <li><strong>「새로 만들기」</strong>를 누릅니다.</li>
-<li>폴더 버튼에서 <strong><code>내창고</code> 폴더</strong>를 고릅니다. 입력창 아래에 <strong><code>내창고</code></strong>와 <strong>「로컬」</strong>(앱 버전에 따라 「이 컴퓨터」)이 보이면 됩니다.</li>
-<li>모델 이름 옆에 <strong>「권한 무시」</strong>가 보이는지 봅니다. 없으면 <code>+</code> → 「권한 모드」 → 「권한 무시」를 고릅니다.</li>
+<li>폴더 버튼을 누르고 <strong>「폴더 열기」</strong>를 고릅니다. 폴더 고르는 창에서 <strong>「문서」 폴더 안에 <code>웹앱</code> 폴더를 새로 만들어</strong> 고릅니다.<ul>
+<li>Windows: 창 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 「새로 만들기」 → 「폴더」를 고릅니다. 이름에 <code>웹앱</code>이라고 적습니다.</li>
+<li>Mac: 창 아래 <strong>「새로운 폴더」</strong>를 누르고 이름에 <code>웹앱</code>이라고 적습니다.</li>
+<li>전에 만들어 둔 <code>웹앱</code> 폴더가 있으면 그 폴더를 고르면 됩니다.</li>
+</ul>
+</li>
+<li>「이 워크스페이스를 신뢰하시겠습니까?」가 나오면 <strong>「작업 공간 신뢰」</strong>를 누릅니다. 입력창 아래에 <strong><code>웹앱</code></strong>과 <strong>「로컬」</strong>(앱 버전에 따라 「이 컴퓨터」)이 보이면 됩니다.</li>
+<li>권한을 맞춥니다. 새 폴더는 처음에 「자동」으로 시작합니다. <code>+</code> → 「권한 모드」 → <strong>「권한 무시」</strong>를 고릅니다. 「모든 권한을 우회할까요?」가 뜨면 「권한 건너뛰기」를 누릅니다. 이 폴더에서 한 번 고르면 다음부터 그대로입니다.</li>
 <li>입력창 아래 모델 이름을 누릅니다. 이 실습은 <strong>Opus</strong>, 노력은 <strong>「중간」</strong>을 추천합니다. 내 계정에 맞는 모델은 <a href="#model">바로 아래 표</a>에 있습니다.</li>
 </ol>
-<p>왜 <code>내창고</code>에서 하나요? <code>내창고</code>에는 나와 내 일을 소개하는 파일이 있습니다. Claude가 그걸 읽으면 내 일에 맞는 아이디어를 내고, 내 쪽 사정에 맞게 만듭니다. <code>내창고</code>가 아직 없어도 괜찮습니다. 「문서」 안에 아무 폴더나 하나 만들어 고르면 됩니다.</p>
+<p><strong>왜 <code>내창고</code>가 아니라 새 폴더에서 하나요?</strong> <code>내창고</code>는 나와 내 일에 대한 자료를 모아 두는 세컨드 브레인입니다. 만든 화면까지 거기에 쌓이면 자료와 결과물이 뒤섞입니다. 그래서 3기 때처럼 <strong>일 하나에 폴더 하나</strong>를 「문서」 안에 만듭니다.</p>
+<p>새 폴더에서 해도 Claude는 <code>내창고</code>에서 나를 소개하는 파일을 읽고 내 일에 맞게 만듭니다. 상자 1번의 첫 규칙이 「<code>내창고</code>를 먼저 읽어 줘」라고 직접 말해 주기 때문입니다. 1주차 4단계까지 하신 분은 이 말이 없어도 Claude가 알아서 찾아 읽습니다. 1주차를 3단계까지만 하셨거나 <code>내창고</code>가 아직 없어도 괜찮습니다. 상자를 그대로 보내면 됩니다.</p>
 <p><a id="model"></a></p>
 <h3 id="이-실습은-opus로-하면-더-좋습니다">이 실습은 Opus로 하면 더 좋습니다</h3>
 <p>1주차에는 「평소에는 Sonnet」이라고 안내했습니다. 이 실습은 조금 다릅니다.</p>
@@ -138,7 +145,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <ul>
 <li><strong>계정에 따라 나눈 이유는 사용 한도입니다.</strong> Opus는 만드는 시간이 더 걸리고, 한도도 훨씬 빨리 씁니다. Pro 계정 하나를 여럿이 함께 쓰면 한도가 금방 찰 수 있습니다.</li>
 <li><strong>Sonnet으로 해도 됩니다.</strong> 순서도 상자도 똑같고, 끝까지 만들 수 있습니다.</li>
-<li><strong>모델은 시작하기 전에 고릅니다.</strong> 하다가 바꾸고 싶으면 「새로 만들기」로 새 작업을 열고 모델부터 고릅니다. 그다음 「<code>웹앱</code> 폴더에 있는 ○○○ 화면을 이어서 고쳐 줘」라고 하면 됩니다. 이때 아티팩트 링크는 새로 생길 수 있습니다.</li>
+<li><strong>모델은 시작하기 전에 고릅니다.</strong> 하다가 바꾸고 싶으면 「새로 만들기」로 <code>웹앱</code> 폴더의 새 작업을 열고 모델부터 고릅니다. 그다음 「이 폴더에 있는 ○○○ 화면을 이어서 고쳐 줘」라고 하면 됩니다. 이때 아티팩트 링크는 새로 생길 수 있습니다.</li>
 </ul>
 <p><img alt="입력창 아래 모델 이름을 누른 메뉴. Opus에 체크가 되어 있고, 아래 「노력」을 누르면 오른쪽에 낮음, 중간(추천), 높음, 엑스트라, 최대가 나온다" src="../images/claude앱_이사하기/모델_노력_메뉴.png" /></p>
 <blockquote>
@@ -148,13 +155,14 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <p><a id="step1"></a></p>
 <h2 id="1단계-말로-주문하기">1단계 — 말로 주문하기</h2>
 <p>상자 1번을 복사해 붙여 넣습니다. <strong>아직 보내지 마세요.</strong> 상자 맨 아래 「내가 만들고 싶은 것은:」 뒤에, 음성 입력으로 만들고 싶은 것을 말합니다. 그다음 보냅니다.</p>
-<p><strong>무엇이 바뀌나:</strong> <code>내창고</code> 안에 <code>웹앱</code> 폴더가 생기고, 만든 화면이 파일로 저장됩니다. 아티팩트 링크가 하나 생기지만, 아직은 나만 열 수 있습니다.</p>
+<p><strong>무엇이 바뀌나:</strong> 지금 연 <code>웹앱</code> 폴더에 만든 화면이 html 파일로 저장됩니다. <code>내창고</code>는 읽기만 하고 바꾸지 않습니다. 아티팩트 링크가 하나 생기지만, 아직은 나만 열 수 있습니다.</p>
 <p>1주차에 「멈출 곳」 규칙을 넣으신 분은 Claude가 「게시할까요?」라고 한 번 물을 수 있습니다. 나만 보는 상태라면 「승인」이라고 답하면 됩니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">웹사이트나 웹앱을 하나 만들고 싶어. 아래 규칙대로 해 줘.
 
+- 시작하기 전에 내 세컨드 브레인인 「내창고」 폴더(보통 「문서」 안)에서 나를 소개하는 파일(「나에대해.md」 같은 것)을 찾아 읽고, 내 일에 맞게 만들어 줘. 「내창고」는 읽기만 하고, 그 안에는 아무것도 만들거나 고치지 마. 「내창고」나 소개 파일이 없으면 그냥 시작해.
 - 결과는 아티팩트로 만들어 줘. 처음에는 나만 볼 수 있는 상태로 두고, 남에게 공개하는 건 내가 직접 할게.
 - 나만 보는 아티팩트로 올리는 것과, 이 대화에서 같은 아티팩트에 새 버전을 올리는 것은 공개가 아니니 지금 미리 「승인」할게. 매번 묻지 않고 해도 돼.
-- 같은 내용을 이 폴더 안 「웹앱」 폴더에 html 파일로도 저장해 줘.
+- 같은 내용을 지금 연 이 폴더에 html 파일로도 저장해 줘.
 - 나는 컴퓨터를 잘 몰라. 처음 보는 사람도 설명 없이 쓸 수 있게, 글씨는 큼직하게, 버튼은 꼭 필요한 것만 만들어 줘. 휴대폰에서도 보기 좋게 해 줘.
 - 내 말이 모자라도 일단 만들어 줘. 다 만든 뒤에 「이것도 넣을까요?」를 두세 개만 물어봐.
 - 진짜 이름, 전화번호, 주소가 들어갈 자리는 가짜 예시로 채워 줘.
@@ -172,10 +180,10 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 </blockquote>
 <p><a id="step1b"></a></p>
 <h3 id="1단계-b-뭘-만들지-전혀-모르겠어요">1단계 B — 뭘 만들지 전혀 모르겠어요</h3>
-<p>괜찮습니다. 그럴 때는 상자 1번 B를 보냅니다. Claude가 <code>내창고</code>에서 나를 소개하는 파일을 읽고, 내 일과 생활에 맞는 아이디어를 골라 줍니다. <code>내창고</code>에 소개 파일이 없으면 질문을 세 개만 합니다.</p>
+<p>괜찮습니다. 그럴 때는 상자 1번 B를 보냅니다. Claude가 <code>내창고</code>에서 나를 소개하는 파일을 찾아 읽고, 내 일과 생활에 맞는 아이디어를 골라 줍니다. <code>내창고</code>나 소개 파일이 없으면 질문을 세 개만 합니다.</p>
 <p><strong>무엇이 바뀌나:</strong> 아무것도 바뀌지 않습니다. 읽고 추천만 합니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">나는 뭘 만들어야 할지 전혀 모르겠어.
-이 폴더에 나를 소개하는 파일이 있으면 먼저 읽고, 없으면 내 일과 생활에 대해 쉬운 질문을 한 번에 하나씩, 세 개만 해 줘.
+내 세컨드 브레인인 「내창고」 폴더(보통 「문서」 안)에 나를 소개하는 파일이 있으면 먼저 읽고, 없으면 내 일과 생활에 대해 쉬운 질문을 한 번에 하나씩, 세 개만 해 줘.
 그다음 내가 오늘 20분 안에 만들 수 있는, 재미있고 쓸모 있는 웹사이트나 웹앱 아이디어를 세 개 추천해 줘.
 아이디어마다 누가 언제 쓰는지 한 줄씩 붙여 줘.
 나는 컴퓨터 초보라서 너무 어려운 것은 빼 줘.
@@ -207,7 +215,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <p><strong>무엇이 바뀌나:</strong> 같은 아티팩트가 새 버전으로 고쳐지고, <code>웹앱</code> 폴더의 파일도 바뀝니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">방금 만든 것을 처음 쓰는 사람의 눈으로 처음부터 끝까지 살펴봐.
 헷갈리거나 불편할 것 같은 곳을 세 개만 찾아서, 무엇이 왜 불편한지 한 줄씩 알려 줘.
-그다음 그 세 가지를 고쳐서 같은 아티팩트의 새 버전으로 올리고, 「웹앱」 폴더의 html 파일에도 저장해 줘.
+그다음 그 세 가지를 고쳐서 같은 아티팩트의 새 버전으로 올리고, 이 폴더의 html 파일에도 저장해 줘.
 기능을 새로 늘리지는 말고, 쓰기 쉽게 고치는 것만 해 줘.
 마지막에 내가 직접 눌러서 확인할 곳을 두세 군데 알려 줘.
 </code></pre></div>
@@ -370,7 +378,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <hr />
 <p><a id="files"></a></p>
 <h2 id="가지고-있는-엑셀과-문서로-만들기">가지고 있는 엑셀과 문서로 만들기</h2>
-<p>이미 있는 자료를 웹앱으로 바꾸는 것도 재미있습니다. 「Code」 화면에서는 <strong>파일을 올릴 필요가 없습니다.</strong> 엑셀 파일을 <code>내창고</code> 폴더에 넣어 두고, 파일 이름만 말하면 Claude가 읽습니다.</p>
+<p>이미 있는 자료를 웹앱으로 바꾸는 것도 재미있습니다. 「Code」 화면에서는 <strong>파일을 올릴 필요가 없습니다.</strong> 엑셀 파일을 오늘 연 <code>웹앱</code> 폴더에 복사해 넣고, 파일 이름만 말하면 Claude가 읽습니다. <code>내창고</code>에 이미 있는 파일이면 옮기지 않고 「<code>내창고</code>에 있는 <code>매출.xlsx</code>」라고 말해도 됩니다.</p>
 <blockquote>
 <p>⚠️ 실제 개인정보가 들어 있는 파일이면, 실습 때는 이름과 전화번호, 주소를 가짜 값으로 바꾸거나 지운 사본을 쓰세요. Claude에게 「이 파일에서 이름과 전화번호를 가짜로 바꾼 사본을 먼저 만들어 줘」라고 해도 됩니다.</p>
 </blockquote>
@@ -390,7 +398,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <blockquote>
 <p>「<code>설문결과.xlsx</code>를 한눈에 이해할 수 있는 페이지로 만들어 줘. 중요한 숫자는 크게, 항목별 차이는 그래프로 보여 줘. 통계를 모르는 사람도 알 수 있게 해 줘.」</p>
 </blockquote>
-<p><strong>종이나 사진밖에 없어도 괜찮습니다.</strong> 종이 메뉴판, 행사 안내문, 손으로 쓴 체크리스트를 휴대폰으로 찍어 <code>내창고</code> 폴더에 넣으세요. 그리고 이렇게 말합니다.</p>
+<p><strong>종이나 사진밖에 없어도 괜찮습니다.</strong> 종이 메뉴판, 행사 안내문, 손으로 쓴 체크리스트를 휴대폰으로 찍어 <code>웹앱</code> 폴더에 넣으세요. 그리고 이렇게 말합니다.</p>
 <blockquote>
 <p>「<code>메뉴판.jpg</code> 내용으로 손님이 휴대폰으로 보기 편한 메뉴 페이지를 만들어 줘.」</p>
 <p>「<code>체크리스트.jpg</code>에 적힌 것을 실제로 체크할 수 있는 웹앱으로 바꿔 줘.」</p>
@@ -490,7 +498,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <p>3기에 ChatGPT Sites로 만든 것이 있으면, 이번에 Claude로 더 낫게 만들어 보세요. 같은 아이디어를 두 AI로 만들어 보면 차이가 잘 보입니다.</p>
 <ol>
 <li>3기에 만든 사이트를 열고, 개인정보가 안 보이는 화면을 캡처합니다. Windows는 <code>Windows 키</code> + <code>Shift</code> + <code>S</code>를 누르고 영역을 고른 뒤, 화면 오른쪽 아래 캡처 알림을 눌러 저장합니다. Mac은 <code>Cmd</code> + <code>Shift</code> + <code>4</code>를 누르고 영역을 고르면 바탕화면에 저장됩니다.</li>
-<li>저장한 그림을 <code>내창고</code> 폴더로 옮깁니다. 이름은 <code>3기_웹앱.png</code>처럼 붙입니다.</li>
+<li>저장한 그림을 <code>웹앱</code> 폴더로 옮깁니다. 이름은 <code>3기_웹앱.png</code>처럼 붙입니다.</li>
 <li>상자 1번을 붙여 넣고, 「내가 만들고 싶은 것은:」 뒤에 이렇게 말합니다.</li>
 </ol>
 <blockquote>
@@ -503,7 +511,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <p>기본 실습이 쉬웠다면 아래 중 하나에 도전해 보세요.</p>
 <h3 id="도전-1-엑셀-하나를-매일-보는-현황판으로">도전 1 — 엑셀 하나를 「매일 보는 현황판」으로</h3>
 <p><strong>무엇이 바뀌나:</strong> 엑셀 파일은 그대로 두고, 새 아티팩트를 하나 만듭니다.</p>
-<p>매출이나 업무 현황 엑셀을 <code>내창고</code>에 넣고, 상자 1번 뒤에 이렇게 말합니다.</p>
+<p>매출이나 업무 현황 엑셀을 <code>웹앱</code> 폴더에 넣고, 상자 1번 뒤에 이렇게 말합니다.</p>
 <blockquote>
 <p>「<code>[파일 이름].xlsx</code>를 분석해서 책임자가 매일 보는 현황판을 만들어 줘. 첫 화면에는 가장 중요한 숫자 네 개만 크게 보여 줘. 기간, 담당자, 종류로 골라 볼 수 있게 하고, 흐름과 상위 항목도 보여 줘. 엑셀을 예쁘게 옮기는 데서 끝내지 말고, 이 자료를 보고 결정할 사람이 무엇을 가장 궁금해할지 먼저 생각해서 화면을 짜 줘. 이상하거나 확인이 필요한 숫자는 눈에 띄게 표시해 줘.」</p>
 </blockquote>
@@ -589,7 +597,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 </tr>
 <tr>
 <td>내가 만든 것을 못 찾겠습니다</td>
-<td>「Code」 화면 왼쪽 메뉴 <strong>「내 라이브러리」</strong> → <strong>「아티팩트」</strong> 탭을 누릅니다(앱 버전에 따라 왼쪽 메뉴 「아티팩트」). 파일은 <code>내창고</code> 안 <code>웹앱</code> 폴더에 있습니다</td>
+<td>「Code」 화면 왼쪽 메뉴 <strong>「내 라이브러리」</strong> → <strong>「아티팩트」</strong> 탭을 누릅니다(앱 버전에 따라 왼쪽 메뉴 「아티팩트」). 파일은 「문서」 안 <code>웹앱</code> 폴더에 있습니다</td>
 </tr>
 <tr>
 <td>음성 입력이 안 됩니다</td>

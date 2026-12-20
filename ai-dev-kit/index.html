@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude와 Codex로 개발할 때 갖추면 좋은 것들 — 1차</title><style>
+:root{color-scheme:light;--bg:#f5f1ea;--ink:#1c2430;--brand:#0e7c74;--line:#e4ded3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:auto;padding:32px 22px 72px;background:white}
+h1{font-size:30px;line-height:1.4}h2{font-size:24px;line-height:1.5;border-top:2px solid var(--line);padding-top:26px;margin-top:40px}h3{font-size:19px;line-height:1.5;margin-top:26px}h4{font-size:17px;margin-top:22px}
+h1+h2{border-top:0;padding-top:0;margin-top:0;font-size:22px;color:#3b4654}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}li{margin:7px 0}ul,ol{padding-left:24px}
+blockquote{margin:18px 0;padding:4px 18px;border-left:4px solid var(--brand);background:#f3f8f6;border-radius:0 10px 10px 0}
+.top{font-size:15px;margin-bottom:18px}.prompt{background:#f7f5f0;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0}
+pre{white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.8;overflow-wrap:anywhere;margin:14px 0 0}pre code{background:none;padding:0;border:0;font:inherit}
+.figure pre{white-space:pre;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;margin:0}
+code{font:inherit;background:#f3f1eb;border-radius:4px;padding:1px 4px}.copy{font-family:inherit;font-size:16px;line-height:1.4;font-weight:700;background:var(--brand);color:white;border:0;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}.copy-status{margin-left:12px;font-size:14px;color:var(--brand)}
+.copy:focus-visible{outline:3px solid #b46a00;outline-offset:3px}
+.tablewrap{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#f7f5f0}hr{border:0;border-top:1px solid var(--line);margin-top:36px}
+img{max-width:100%;height:auto}
+.source{font-size:15px;color:#5b6573}
+@media(max-width:600px){body{font-size:16px}main{padding:22px 16px 60px}h1{font-size:25px}h2{font-size:21px}pre{font-size:15px}}
+@media print{body{background:white}main{max-width:none}.copy,.copy-status{display:none}.prompt{break-inside:avoid}a{color:inherit}}
+</style></head><body><main><div class="top"><a href="https://github.com/aiautomationstudy/study_exercises">전체 안내서 목록</a></div>
+<h1 id="claude와-codex로-개발할-때-갖추면-좋은-것들--1차">Claude와 Codex로 개발할 때 갖추면 좋은 것들 — 1차</h1>
+<p>Claude 앱과 ChatGPT 앱(Codex)으로 개발하는 분을 위한 안내서입니다. 회색 상자를 복사해 붙여 넣으면 규칙, 스킬, 기억 창고를 AI가 설치합니다. 12월 20일 판부터 만든 웹앱을 인터넷에 공개하기 전에 보안을 점검하는 단계가 들어 있습니다.</p>
+<p>내 컴퓨터에 맞는 것 하나만 여세요.</p>
+<ul>
+<li><a href="Claude_Codex_%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD_%EC%95%88%EB%82%B4%EC%84%9C_1%EC%B0%A8_Windows.html">Windows용 안내서 열기</a></li>
+<li><a href="Claude_Codex_%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD_%EC%95%88%EB%82%B4%EC%84%9C_1%EC%B0%A8_Mac.html">Mac용 안내서 열기</a></li>
+</ul>
+<p>키트 파일(ai-dev-kit.zip)은 안내서 안의 「키트 내려받기」 버튼으로 받습니다. 안에 든 파일의 내용은 각 안내서 맨 아래 「키트에는 무엇이 들어 있나」에서 볼 수 있습니다.</p>
+<hr><p class="source">이 페이지는 안내서 원문(<a href="https://github.com/aiautomationstudy/study_exercises/blob/main/ai-dev-kit/index.md">Markdown</a>)을 읽기 쉽게 옮긴 것입니다. 내용이 다르면 원문이 기준입니다.</p></main><script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{
+ const pre=button.parentElement.querySelector('pre');
+ const status=button.parentElement.querySelector('.copy-status');
+ try{await navigator.clipboard.writeText(pre.textContent);status.textContent='복사했어요. 안내서가 말하는 곳에 붙여넣으세요.';}
+ catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='문장을 선택했어요. Ctrl+C(Mac은 ⌘+C)로 복사해 붙여넣으세요.';}
+}));
+</script></body></html>

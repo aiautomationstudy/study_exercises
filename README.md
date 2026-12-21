@@ -13,6 +13,13 @@ Claude 앱과 ChatGPT 앱(Codex)으로 개발하는 분이 규칙, 스킬, 두 �
 Claude Code와 Codex가 스스로 할 수 있는 일을 사용자에게 묻거나 맡기며 기다리는 일을 줄이는 Stop 훅 안내서입니다. 응답이 끝나는 순간 「사용자 할 일」 줄과 「~해 주세요」 꼴 부탁을 찾아 한 번 막고 점검표를 돌려줍니다. 훅 코드 전체, 두 도구의 등록 방법, 시험 명령, 쓰면서 오탐을 줄인 방법을 담았습니다.
 [Markdown 원문](ai-dev-kit/질문_전_점검_훅_안내서.md) · [훅 코드](ai-dev-kit/ask-gate.py)
 
+## 4기 — 컴퓨터가 버거운 분을 위한 Claude 웹 「Code」 안내서
+
+[웹에서 읽기 — 컴퓨터가 버거운 분을 위한 Claude 웹 「Code」 안내서](https://aiautomationstudy.github.io/study_exercises/4기/실습/4기_웹Code_컴퓨터가_버거운_분을_위한_안내서.html)
+
+노트북 메모리가 4GB쯤이라 Claude 앱이 느린 분이 앱 설치 없이 브라우저로 실습하는 안내서입니다. AI 모델 개선 돕기 끄기, 기억, 사용 크레딧 같은 설정과 웹 「Code」 화면의 클라우드 작업, 그리고 기본실습 #1(말로 만드는 웹사이트 · 웹앱)을 끝까지 하는 순서를 화면 그림과 함께 담았습니다.
+[Markdown 원문](4기/실습/4기_웹Code_컴퓨터가_버거운_분을_위한_안내서.md)
+
 ## 4기 (선택) 실습 — 비밀번호 관리자 Bitwarden 시작하기
 
 [웹에서 읽기 — 비밀번호 관리자 Bitwarden 시작하기](https://aiautomationstudy.github.io/study_exercises/4기/실습/4기_선택실습_비밀번호_관리자_Bitwarden.html)

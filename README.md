@@ -13,6 +13,13 @@ Claude 앱과 ChatGPT 앱(Codex)으로 개발하는 분이 규칙, 스킬, 두 �
 Claude Code와 Codex가 스스로 할 수 있는 일을 사용자에게 묻거나 맡기며 기다리는 일을 줄이는 Stop 훅 안내서입니다. 응답이 끝나는 순간 「사용자 할 일」 줄과 「~해 주세요」 꼴 부탁을 찾아 한 번 막고 점검표를 돌려줍니다. 훅 코드 전체, 두 도구의 등록 방법, 시험 명령, 쓰면서 오탐을 줄인 방법을 담았습니다.
 [Markdown 원문](ai-dev-kit/질문_전_점검_훅_안내서.md) · [훅 코드](ai-dev-kit/ask-gate.py)
 
+## 4기 (선택) 실습 — 비밀번호 관리자 Bitwarden 시작하기
+
+[웹에서 읽기 — 비밀번호 관리자 Bitwarden 시작하기](https://aiautomationstudy.github.io/study_exercises/4기/실습/4기_선택실습_비밀번호_관리자_Bitwarden.html)
+
+짧고 위험한 비밀번호를 길고 안전하게 바꾸도록 돕는 안내서입니다. 무료 비밀번호 관리자 Bitwarden을 윈도우와 맥의 크롬, 안드로이드폰, 아이폰에서 쓰는 방법을 화면 그림과 함께 담았습니다. 의무 실습이 아닙니다.
+[Markdown 원문](4기/실습/4기_선택실습_비밀번호_관리자_Bitwarden.md)
+
 ## 3.5기 실습 — 녹음 비서 업그레이드
 
 [웹에서 읽기 — 3.5기 실습, 녹음 비서 업그레이드](https://aiautomationstudy.github.io/study_exercises/3.5기/3.5기_실습_녹음비서_업그레이드.html)

@@ -6,6 +6,13 @@
 
 Claude 앱과 ChatGPT 앱(Codex)으로 개발하는 분이 규칙, 스킬, 두 앱이 함께 쓰는 기억 창고를 상자 붙여 넣기로 설치하는 안내서입니다. 비밀값이 커밋되지 않게 막는 장치, 공개하기 전 보안 점검, 직접 서버를 잠그는 단계도 들어 있습니다.
 
+## AI가 나에게 묻기 전에 한 번 더 점검하게 하는 훅
+
+[웹에서 읽기 — 질문 전 점검 훅 안내서](https://aiautomationstudy.github.io/study_exercises/ai-dev-kit/질문_전_점검_훅_안내서.html)
+
+Claude Code와 Codex가 스스로 할 수 있는 일을 사용자에게 묻거나 맡기며 기다리는 일을 줄이는 Stop 훅 안내서입니다. 응답이 끝나는 순간 「사용자 할 일」 줄과 「~해 주세요」 꼴 부탁을 찾아 한 번 막고 점검표를 돌려줍니다. 훅 코드 전체, 두 도구의 등록 방법, 시험 명령, 쓰면서 오탐을 줄인 방법을 담았습니다.
+[Markdown 원문](ai-dev-kit/질문_전_점검_훅_안내서.md) · [훅 코드](ai-dev-kit/ask-gate.py)
+
 ## 3.5기 실습 — 녹음 비서 업그레이드
 
 [웹에서 읽기 — 3.5기 실습, 녹음 비서 업그레이드](https://aiautomationstudy.github.io/study_exercises/3.5기/3.5기_실습_녹음비서_업그레이드.html)

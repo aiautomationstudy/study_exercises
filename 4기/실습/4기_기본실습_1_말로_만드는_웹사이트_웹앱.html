@@ -97,13 +97,14 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <ol>
 <li>Claude 앱을 열고 왼쪽 위 <code>&lt;/&gt;</code> 모양을 눌러 <strong>「Code」 화면</strong>으로 갑니다.</li>
 <li><strong>「새로 만들기」</strong>를 누릅니다.</li>
-<li>폴더 버튼을 누르고 <strong>「폴더 열기」</strong>를 고릅니다. 폴더 고르는 창에서 <strong>「문서」 폴더 안에 <code>웹앱</code> 폴더를 새로 만들어</strong> 고릅니다.<ul>
+<li>폴더 버튼을 누르고 <strong>「폴더 열기」</strong>를 고릅니다. 폴더 고르는 창이 뜨면 <strong>「문서」 폴더 안에 <code>웹앱</code> 폴더를 새로 만듭니다.</strong><ul>
 <li>Windows: 창 안의 빈 곳을 마우스 오른쪽 버튼으로 누르고 「새로 만들기」 → 「폴더」를 고릅니다. 이름에 <code>웹앱</code>이라고 적습니다.</li>
 <li>Mac: 창 아래 <strong>「새로운 폴더」</strong>를 누르고 이름에 <code>웹앱</code>이라고 적습니다.</li>
-<li>전에 만들어 둔 <code>웹앱</code> 폴더가 있으면 그 폴더를 고르면 됩니다.</li>
+<li>전에 만들어 둔 <code>웹앱</code> 폴더가 있으면 새로 만들지 않고 그 폴더를 씁니다.</li>
 </ul>
 </li>
-<li>「이 워크스페이스를 신뢰하시겠습니까?」가 나오면 <strong>「작업 공간 신뢰」</strong>를 누릅니다. 입력창 아래에 <strong><code>웹앱</code></strong>과 <strong>「로컬」</strong>(앱 버전에 따라 「이 컴퓨터」)이 보이면 됩니다.</li>
+<li><strong><code>웹앱</code> 폴더를 고르고, 창 아래의 「열기」를 누릅니다.</strong> Windows에서는 이 버튼이 「폴더 선택」이라고 적혀 있을 수 있습니다.</li>
+<li>그다음 「이 워크스페이스를 신뢰하시겠습니까?」라고 묻는 창이 나옵니다. <strong>「작업 공간 신뢰」</strong>를 누릅니다. 전에 쓰던 폴더면 이 창이 안 나올 수도 있습니다. 입력창 아래에 <strong><code>웹앱</code></strong>과 <strong>「로컬」</strong>(앱 버전에 따라 「이 컴퓨터」)이 보이면 됩니다.</li>
 <li>권한을 맞춥니다. 새 폴더는 처음에 「자동」으로 시작합니다. <code>+</code> → 「권한 모드」 → <strong>「권한 무시」</strong>를 고릅니다. 「모든 권한을 우회할까요?」가 뜨면 「권한 건너뛰기」를 누릅니다. 이 폴더에서 한 번 고르면 다음부터 그대로입니다.</li>
 <li>입력창 아래 모델 이름을 누릅니다. 이 실습은 <strong>Opus</strong>, 노력은 <strong>「중간」</strong>을 추천합니다. 내 계정에 맞는 모델은 <a href="#model">바로 아래 표</a>에 있습니다.</li>
 </ol>
@@ -163,6 +164,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 - 결과는 아티팩트로 만들어 줘. 처음에는 나만 볼 수 있는 상태로 두고, 남에게 공개하는 건 내가 직접 할게.
 - 나만 보는 아티팩트로 올리는 것과, 이 대화에서 같은 아티팩트에 새 버전을 올리는 것은 공개가 아니니 지금 미리 「승인」할게. 매번 묻지 않고 해도 돼.
 - 같은 내용을 지금 연 이 폴더에 html 파일로도 저장해 줘.
+- 만들 때도, 나중에 고칠 때도 브라우저를 바로 띄우지 말고 백그라운드에서 작업하고, 다 되면 결과물만 보여 줘.
 - 나는 컴퓨터를 잘 몰라. 처음 보는 사람도 설명 없이 쓸 수 있게, 글씨는 큼직하게, 버튼은 꼭 필요한 것만 만들어 줘. 휴대폰에서도 보기 좋게 해 줘.
 - 내 말이 모자라도 일단 만들어 줘. 다 만든 뒤에 「이것도 넣을까요?」를 두세 개만 물어봐.
 - 진짜 이름, 전화번호, 주소가 들어갈 자리는 가짜 예시로 채워 줘.
@@ -216,16 +218,26 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">방금 만든 것을 처음 쓰는 사람의 눈으로 처음부터 끝까지 살펴봐.
 헷갈리거나 불편할 것 같은 곳을 세 개만 찾아서, 무엇이 왜 불편한지 한 줄씩 알려 줘.
 그다음 그 세 가지를 고쳐서 같은 아티팩트의 새 버전으로 올리고, 이 폴더의 html 파일에도 저장해 줘.
+살펴보고 고치는 동안 브라우저를 바로 띄우지 말고 백그라운드에서 작업해 줘.
 기능을 새로 늘리지는 말고, 쓰기 쉽게 고치는 것만 해 줘.
 마지막에 내가 직접 눌러서 확인할 곳을 두세 군데 알려 줘.
 </code></pre></div>
-<h3 id="작은-도전-세-번만-고쳐-보세요">작은 도전 — 세 번만 고쳐 보세요</h3>
-<p>첫 결과에서 끝내지 말고 <strong>세 번만</strong> 고쳐 보세요. 처음 만든 것과 꽤 달라집니다.</p>
-<ol>
-<li>보기 좋게: 「더 깔끔하고 보기 좋게 만들어 줘.」</li>
-<li>쓰기 쉽게: 상자 2번</li>
-<li>기능 하나 더: 「이걸 실제로 쓰는 사람에게 가장 쓸모 있을 기능 하나만 추천해서 넣어 줘.」</li>
-</ol>
+<h3 id="작은-도전-세-가지를-한-번씩-모두-세-번-고쳐-보세요">작은 도전 — 세 가지를 한 번씩, 모두 세 번 고쳐 보세요</h3>
+<p>첫 결과에서 끝내지 말고 세 번 고쳐 보세요. <strong>같은 말을 세 번 보내는 것이 아닙니다.</strong> 아래 세 가지를 <strong>순서대로 한 번씩</strong> 보냅니다. 하나를 보내고, Claude가 다 고치면 눌러 본 다음에 다음 것을 보냅니다.</p>
+<p><strong>첫 번째, 쓰기 쉽게</strong> — 바로 위의 <strong>상자 2번</strong>을 보냅니다. 이미 보내셨으면 첫 번째는 끝났습니다. 두 번째로 넘어가세요.</p>
+<p><strong>두 번째, 보기 좋게</strong> — <strong>상자 2번 B</strong>를 보냅니다.</p>
+<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">방금 만든 것을 더 깔끔하고 보기 좋게 고쳐 줘.
+기능은 그대로 두고, 보기 좋게 고치는 것만 해 줘.
+같은 아티팩트의 새 버전으로 올리고, 이 폴더의 html 파일에도 저장해 줘.
+고치는 동안 브라우저를 바로 띄우지 말고 백그라운드에서 작업하고, 다 되면 결과물만 보여 줘.
+</code></pre></div>
+<p><strong>세 번째, 기능 하나 더</strong> — <strong>상자 2번 C</strong>를 보냅니다.</p>
+<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">이걸 실제로 쓰는 사람에게 가장 쓸모 있을 기능을 하나만 골라서 넣어 줘.
+무엇을 왜 넣었는지 한 줄로 알려 줘.
+같은 아티팩트의 새 버전으로 올리고, 이 폴더의 html 파일에도 저장해 줘.
+고치는 동안 브라우저를 바로 띄우지 말고 백그라운드에서 작업하고, 다 되면 결과물만 보여 줘.
+</code></pre></div>
+<p>세 번을 다 하면 처음 만든 것과 꽤 달라집니다.</p>
 <hr />
 <p><a id="step3"></a></p>
 <h2 id="3단계-공개하기-전에-점검-맡기기">3단계 — 공개하기 전에 점검 맡기기</h2>
@@ -235,6 +247,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 1. 화면에 보이는 글뿐 아니라 안에 넣은 표와 사진까지, 진짜 사람 이름, 전화번호, 주소, 계좌번호, 회사 내부 숫자처럼 공개되면 곤란한 것이 들어 있는지
 2. Claude에게 묻는 기능이나 여러 사람이 같이 저장하는 기능처럼, 공개 링크로는 안 되는 기능을 쓰는지
 3. 휴대폰 화면에서 깨질 만한 곳이 있는지
+점검하는 동안 브라우저를 바로 띄우지 말고 백그라운드에서 작업해 줘.
 확인한 것과 확인하지 못한 것을 나눠서 알려 줘. 내가 휴대폰으로 직접 눌러 볼 곳도 알려 줘.
 문제가 있으면 무엇을 어떻게 고칠지 먼저 말해 주고, 내가 「고쳐」라고 하면 고쳐 줘. 공개 설정은 건드리지 마.
 </code></pre></div>
@@ -268,7 +281,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <h3 id="다-했는지-보기">다 했는지 보기</h3>
 <ul class="checks">
 <li><label><input type="checkbox"><span>만든 화면이 링크로 열린다</span></label></li>
-<li><label><input type="checkbox"><span>세 번 고쳐 봤다</span></label></li>
+<li><label><input type="checkbox"><span>세 가지(쓰기 쉽게, 보기 좋게, 기능 하나 더)를 한 번씩 고쳐 봤다</span></label></li>
 <li><label><input type="checkbox"><span>상자 3번으로 점검하고, 공개하면 안 되는 정보가 없는 것을 내 눈으로 확인했다</span></label></li>
 <li><label><input type="checkbox"><span>공유를 「링크가 있는 모든 사용자」로 바꿨다</span></label></li>
 <li><label><input type="checkbox"><span>로그인 안 된 곳(휴대폰 카카오톡이나 시크릿 창)에서 링크가 열린다</span></label></li>
@@ -548,7 +561,7 @@ Claude에게 「로그인 기능을 넣어 줘」라고 하는 방법은 쓰지 
 <ol>
 <li>claude.ai에 로그인하고 새 대화를 엽니다. 모델은 <a href="#model">위 표</a>대로 고릅니다. <code>내창고</code> 프로젝트를 만들어 두셨다면 그 프로젝트 안에서 엽니다.</li>
 <li>상자 1번을 붙여 넣고, 「내가 만들고 싶은 것은:」 뒤에 말하고 보냅니다. 「html 파일로도 저장해 줘」 줄은 웹 Claude가 내 컴퓨터에 저장할 수 없어서 건너뜁니다.</li>
-<li>만든 화면이 나타나면 2단계부터 이 안내서대로 합니다. 상자 2번의 「html 파일에도 저장」도 건너뜁니다.</li>
+<li>만든 화면이 나타나면 2단계부터 이 안내서대로 합니다. 상자 2번, 2번 B, 2번 C의 「html 파일에도 저장」도 건너뜁니다.</li>
 </ol>
 <p><strong>웹에서 다른 점</strong></p>
 <ul>
@@ -592,6 +605,10 @@ Claude에게 「로그인 기능을 넣어 줘」라고 하는 방법은 쓰지 
 <tr>
 <td>고쳤는데 남에게는 예전 화면이 보입니다</td>
 <td>「공유」를 다시 눌러, 남에게 보이는 버전을 가장 새 버전으로 바꿉니다</td>
+</tr>
+<tr>
+<td>만들거나 고칠 때 브라우저 창이 자꾸 뜹니다</td>
+<td>「브라우저를 바로 띄우지 말고 백그라운드에서 작업하고, 결과물만 보여 줘」라고 보냅니다. 상자 1번에도 같은 말이 들어 있습니다</td>
 </tr>
 <tr>
 <td>화면이 하얗게 나오거나 버튼이 안 눌립니다</td>

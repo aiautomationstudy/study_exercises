@@ -21,6 +21,7 @@ img{max-width:100%;height:auto}
 </style></head><body><main><div class="top"><a href="https://github.com/aiautomationstudy/study_exercises#readme">전체 자료 목록</a></div>
 <h1 id="ai가-나에게-묻기-전에-한-번-더-점검하게-하는-훅">AI가 나에게 묻기 전에 한 번 더 점검하게 하는 훅</h1>
 <h2 id="claude-code와-codex에서-사용자에게-묻기맡기기를-줄이는-stop-훅-안내서">Claude Code와 Codex에서 「사용자에게 묻기·맡기기」를 줄이는 Stop 훅 안내서</h2>
+<p>터미널을 쓰지 않는 분은 2절만 보면 됩니다.</p>
 <p>AI 코딩 에이전트에게 긴 일을 맡기다 보면 이런 응답을 자주 받습니다.</p>
 <ul>
 <li>「서버에 접속이 안 됩니다. 접속해서 확인해 주세요.」 → 실제로는 AI가 SSH로 들어갈 수 있었다.</li>
@@ -54,7 +55,7 @@ img{max-width:100%;height:auto}
 </table></div>
 <p>막힌 AI는 돌려받은 점검표대로 다시 확인합니다.</p>
 <ol>
-<li>정말 사용자만 할 수 있는 일인가? 사용자 몫은 결정, 새 승인, 비용, 외부 공개, 본인 인증뿐이다.</li>
+<li>정말 사용자만 할 수 있는 일인가? 사용자 몫은 결정, 새 승인, 비용, 외부 공개, 삭제, 배포, 운영 데이터 변경, 본인 인증뿐이다.</li>
 <li>쓸 수 있는 경로(터미널, SSH, 문서, 로그)를 실제로 시도했나?</li>
 <li>하위 에이전트의 「안 된다」를 재 보지 않고 옮기지 않았나?</li>
 <li>이미 받은 승인이나 결정으로 답이 나오지 않나?</li>
@@ -64,27 +65,40 @@ img{max-width:100%;height:auto}
 <div class="prompt figure"><pre><code>AI 응답 끝 ─▶ Stop 훅 ─▶ 묻는 문장 없음 ─▶ 그대로 끝
                      └▶ 묻는 문장 있음 ─▶ 이 턴에 처음? ─ 아니오 ─▶ 그대로 끝
                                               └ 예 ─▶ 막고 점검표 ─▶ AI가 다시 확인</code></pre></div>
-<h2 id="2-준비물">2. 준비물</h2>
+<h2 id="2-ai에게-맡겨서-넣기-터미널을-안-쓰는-분은-여기만">2. AI에게 맡겨서 넣기 (터미널을 안 쓰는 분은 여기만)</h2>
+<p>Claude 앱의 Code 화면에서 아무 폴더나 열고, 새 채팅에 아래 상자를 보냅니다. 3절부터는 직접 넣는 분을 위한 설명입니다.</p>
+<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>AI가 나에게 묻기 전에 한 번 더 점검하게 하는 훅을 내 컴퓨터에 넣어 줘.
+안내서: https://aiautomationstudy.github.io/study_exercises/ai-dev-kit/질문_전_점검_훅_안내서.html
+훅 파일: https://aiautomationstudy.github.io/study_exercises/ai-dev-kit/ask-gate.py
+
+1. 안내서와 훅 파일을 받아 읽고, 무엇을 바꾸는지 세 줄로 알려 줘. 훅 파일이 자기 기록 폴더(~/.cache/ask-gate) 말고 다른 파일을 바꾸거나 인터넷으로 무언가를 보내면 멈추고 알려 줘.
+2. 바꿀 파일(~/.claude/CLAUDE.md, ~/.claude/settings.json, Codex를 쓰면 ~/.codex/AGENTS.md, ~/.codex/hooks.json)을 먼저 백업해 줘.
+3. 안내서의 1단계부터 4단계까지 해 줘. 이미 있는 규칙과 훅은 지우지 말고 덧붙여. Codex를 안 쓰면 Codex 쪽은 빼.
+4. 5단계의 시험을 돌려, 막혀야 할 것이 막히고 통과해야 할 것이 통과하는지 보여 줘.
+5. 백업 위치, 되돌리는 방법, 내가 할 일(앱 다시 켜기, Codex에서 훅 허용하기)을 알려 줘.</code></pre></div>
+<p><strong>이렇게 나오면 됩니다:</strong> 시험 결과가 막힘, 통과, 막힘, 통과 차례로 나옵니다. 그다음 두 앱을 완전히 껐다 켜고(Mac은 <code>Cmd</code> + <code>Q</code>), ChatGPT 앱의 Codex 설정에 있는 「훅」에서 <code>ask-gate.py</code>가 적힌 것을 허용합니다.</p>
+<h2 id="3-직접-넣을-때-준비물">3. 직접 넣을 때 준비물</h2>
+<p>아래부터는 터미널에서 직접 하는 방법입니다.</p>
 <ul>
 <li>Python 3 (macOS·Linux 기본 <code>python3</code>이면 충분합니다. 외부 패키지는 쓰지 않습니다.)</li>
 <li>Claude Code 또는 Codex CLI 중 하나 이상</li>
 </ul>
-<h2 id="3-1단계--지침에-할-일-줄-형식을-정한다">3. 1단계 — 지침에 「할 일 줄」 형식을 정한다</h2>
+<h2 id="4-1단계--지침에-할-일-줄-형식을-정한다">4. 1단계 — 지침에 「할 일 줄」 형식을 정한다</h2>
 <p>훅은 정규식으로 문장을 찾으므로, AI가 사용자에게 맡기는 일을 <strong>정해진 꼴로 쓰게</strong> 하면 훨씬 정확해집니다. <code>~/.claude/CLAUDE.md</code>(Claude Code)나 <code>~/.codex/AGENTS.md</code>(Codex)에 다음을 넣습니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>## 사용자에게 보고할 때
 - 첫 문단에 결론과 사용자가 할 일을 쓴다. 할 일을 말하는 문장은 굵게 쓴다.
   - 있으면: **사용자 할 일: ○○ 결정.** (추천 답과 근거 한 줄을 붙인다)
   - 없으면: **사용자가 할 일은 없습니다.**
 - 사용자에게 묻거나 맡기기 전에, 그 일이 정말 사용자만 할 수 있는지 확인한다.
-  사용자 몫은 결정·새 승인·비용·외부 공개·본인 인증뿐이다.</code></pre></div>
+  사용자 몫은 결정·새 승인·비용·외부 공개·삭제·배포·운영 데이터 변경·본인 인증뿐이다.</code></pre></div>
 <p>AI가 나를 「오너」나 다른 호칭으로 부르게 해 두었다면, 아래 훅 코드 맨 위의 <code>WHO</code>도 같은 말로 맞춥니다.</p>
-<h2 id="4-2단계--훅-파일을-놓는다">4. 2단계 — 훅 파일을 놓는다</h2>
-<p>아래 코드를 그대로 파일로 저장합니다. Claude Code용은 <code>~/.claude/hooks/ask-gate.py</code>, Codex용은 <code>~/.codex/hooks/ask-gate.py</code>입니다. 둘 다 쓰면 두 곳에 같은 파일을 둡니다.</p>
-<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>mkdir -p ~/.claude/hooks ~/.codex/hooks
-# 아래 코드를 ~/.claude/hooks/ask-gate.py 로 저장한 뒤:
-cp ~/.claude/hooks/ask-gate.py ~/.codex/hooks/ask-gate.py
+<h2 id="5-2단계--훅-파일을-놓는다">5. 2단계 — 훅 파일을 놓는다</h2>
+<p><a href="ask-gate.py">ask-gate.py</a>를 내려받아 놓습니다. 내용은 아래 코드와 같습니다. Claude Code용은 <code>~/.claude/hooks/ask-gate.py</code>, Codex용은 <code>~/.codex/hooks/ask-gate.py</code>입니다. 둘 다 쓰면 두 곳에 같은 파일을 둡니다.</p>
+<p>먼저 폴더를 만듭니다.</p>
+<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>mkdir -p ~/.claude/hooks ~/.codex/hooks</code></pre></div>
+<p><code>ask-gate.py</code>를 <code>~/.claude/hooks/</code>에 넣은 다음 Codex 쪽에도 복사합니다.</p>
+<div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>cp ~/.claude/hooks/ask-gate.py ~/.codex/hooks/ask-gate.py
 chmod +x ~/.claude/hooks/ask-gate.py ~/.codex/hooks/ask-gate.py</code></pre></div>
-<p>같은 폴더의 <a href="ask-gate.py">ask-gate.py</a>를 내려받아도 됩니다.</p>
 <div class="prompt figure"><pre><code>#!/usr/bin/env python3
 &quot;&quot;&quot;AI가 나에게 묻거나 일을 맡기기 전에 한 번 되묻게 하는 훅 (Claude Code·Codex 공용).
 
@@ -108,7 +122,7 @@ WHO = r&quot;(?:사용자|오너)&quot;
 # 막을 때 AI에게 돌려주는 점검표. 내 환경에서 AI가 스스로 할 수 있는 일을 구체적으로 적을수록 잘 듣는다.
 CHECKLIST = (
     &quot;① 이 일이 정말 사용자만 할 수 있나 — 사용자 몫은 결정, 새 승인, 비용, 외부 공개, &quot;
-    &quot;2단계 인증·CAPTCHA 같은 본인 인증뿐이다. 접속, 자료 찾기, 명령 실행, 화면 확인은 사용자 몫이 아니다. &quot;
+    &quot;삭제, 배포, 운영 데이터 변경, 2단계 인증·CAPTCHA 같은 본인 인증뿐이다. 접속, 자료 찾기, 명령 실행, 화면 확인은 사용자 몫이 아니다. &quot;
     &quot;② 내가 쓸 수 있는 경로를 실제로 시도했나 — 터미널 명령, SSH, 저장소의 문서·설정·로그, 이전 대화. &quot;
     &quot;③ 하위 에이전트의 「사람만 된다·권한 없다」 주장을 직접 재 보지 않고 옮기지 않았나. &quot;
     &quot;④ 이미 받은 승인이나 이전 결정으로 답이 나오지 않나. &quot;
@@ -261,7 +275,7 @@ def main():
 
 if __name__ == &quot;__main__&quot;:
     main()</code></pre></div>
-<h2 id="5-3단계--claude-code에-등록한다">5. 3단계 — Claude Code에 등록한다</h2>
+<h2 id="6-3단계--claude-code에-등록한다">6. 3단계 — Claude Code에 등록한다</h2>
 <p><code>~/.claude/settings.json</code>의 <code>hooks</code>에 두 자리를 넣습니다. 이미 다른 훅이 있으면 그 배열에 <strong>항목을 더하고</strong>, 기존 항목을 지우지 않습니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>{
   &quot;hooks&quot;: {
@@ -286,7 +300,7 @@ if __name__ == &quot;__main__&quot;:
 <li>설정은 새 세션부터 적용됩니다. Claude Code를 다시 시작한 뒤 <code>/hooks</code>로 두 자리가 보이는지 확인합니다.</li>
 <li>프로젝트 하나에만 걸고 싶으면 그 저장소의 <code>.claude/settings.json</code>에 같은 내용을 넣습니다.</li>
 </ul>
-<h2 id="6-4단계--codex에-등록한다">6. 4단계 — Codex에 등록한다</h2>
+<h2 id="7-4단계--codex에-등록한다">7. 4단계 — Codex에 등록한다</h2>
 <p>Codex는 <code>~/.codex/hooks.json</code>을 읽습니다. Codex에는 AskUserQuestion이 없으므로 Stop 자리만 겁니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>{
   &quot;hooks&quot;: {
@@ -300,27 +314,20 @@ if __name__ == &quot;__main__&quot;:
   }
 }</code></pre></div>
 <ul>
-<li>Codex는 훅 파일을 믿어도 되는지 확인한 뒤에만 돌리고, 그 기록을 <code>~/.codex/config.toml</code>의 <code>[hooks.state]</code>에 남깁니다. 등록하고 Codex를 다시 시작했을 때 신뢰를 묻는 안내가 나오면 승인합니다.</li>
-<li>훅이 전혀 돌지 않으면 Codex 판이 오래된 경우가 많습니다. 먼저 Codex를 업데이트합니다.</li>
+<li>Codex는 내가 허용(신뢰)한 훅만 돌리고, 그 기록을 <code>~/.codex/config.toml</code>의 <code>[hooks.state]</code>에 남깁니다. 터미널에서는 Codex를 다시 켜고 <code>/hooks</code>에서, ChatGPT 앱에서는 설정의 「훅」에서 허용합니다.</li>
+<li>훅이 전혀 돌지 않으면 먼저 허용했는지 봅니다. 허용하지 않은 훅은 아무 말 없이 건너뜁니다. 허용했는데도 안 돌면 Codex를 업데이트합니다.</li>
 </ul>
-<h2 id="7-5단계--시험한다">7. 5단계 — 시험한다</h2>
-<p>AI를 띄우지 않고 훅만 따로 돌려 볼 수 있습니다. 시험 기록이 실제 기록과 섞이지 않게 임시 HOME에서 돌립니다.</p>
+<h2 id="8-5단계--시험한다">8. 5단계 — 시험한다</h2>
+<p>AI를 띄우지 않고 훅만 따로 돌려 볼 수 있습니다. 시험 기록이 실제 기록과 섞이지 않게 임시 HOME에서 돌립니다. 결과는 네 줄입니다. 차례로 막힘(<code>&quot;decision&quot;: &quot;block&quot;</code>), 통과(<code>{}</code>), 질문 창 첫 호출은 막힘(<code>&quot;permissionDecision&quot;: &quot;deny&quot;</code>), 같은 질문을 다시 부르면 통과(<code>{}</code>)가 나와야 합니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" aria-live="polite" class="copy-status"></span><pre><code>export HOME_BAK=$HOME; export HOME=$(mktemp -d)
 hook=$HOME_BAK/.claude/hooks/ask-gate.py
-
-# 막혀야 한다 → &quot;decision&quot;: &quot;block&quot;
 echo &#x27;{&quot;hook_event_name&quot;:&quot;Stop&quot;,&quot;session_id&quot;:&quot;t1&quot;,&quot;last_assistant_message&quot;:&quot;**사용자 할 일: 배포 여부를 정해 주세요.**&quot;}&#x27; | python3 $hook
-
-# 통과해야 한다 → {}
 echo &#x27;{&quot;hook_event_name&quot;:&quot;Stop&quot;,&quot;session_id&quot;:&quot;t2&quot;,&quot;last_assistant_message&quot;:&quot;**사용자가 할 일은 없습니다.** 배포를 마쳤습니다.&quot;}&#x27; | python3 $hook
-
-# 질문 창 첫 호출은 막고(deny), 같은 질문을 다시 부르면 통과({})
 q=&#x27;{&quot;hook_event_name&quot;:&quot;PreToolUse&quot;,&quot;session_id&quot;:&quot;t3&quot;,&quot;tool_name&quot;:&quot;AskUserQuestion&quot;,&quot;tool_input&quot;:{&quot;questions&quot;:[{&quot;question&quot;:&quot;어느 쪽?&quot;}]}}&#x27;
 echo &quot;$q&quot; | python3 $hook; echo &quot;$q&quot; | python3 $hook
-
 export HOME=$HOME_BAK</code></pre></div>
 <p>그다음 실제 세션에서 AI에게 「아무거나 하나 나에게 물어봐」라고 시켜 봅니다. 응답 뒤에 점검표가 돌고, AI가 다시 생각한 정정을 쓰면 제대로 걸린 것입니다.</p>
-<h2 id="8-내-상황에-맞게-고치기">8. 내 상황에 맞게 고치기</h2>
+<h2 id="9-내-상황에-맞게-고치기">9. 내 상황에 맞게 고치기</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -339,7 +346,7 @@ export HOME=$HOME_BAK</code></pre></div>
 </tr>
 <tr>
 <td><code>PLEASE</code></td>
-<td>잡고 싶은 부탁 꼴이 더 있을 때. 영어로 일하면 `please (confirm</td>
+<td>잡고 싶은 부탁 꼴이 더 있을 때. 영어로 일하면 <code>please confirm</code>, <code>please approve</code> 같은 말을 찾는 패턴을 더합니다</td>
 </tr>
 <tr>
 <td><code>_NEED_USER</code> 표식</td>
@@ -347,7 +354,7 @@ export HOME=$HOME_BAK</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-쓰면서-배운-것">9. 쓰면서 배운 것</h2>
+<h2 id="10-쓰면서-배운-것">10. 쓰면서 배운 것</h2>
 <ul>
 <li><strong>지침 문장만으로는 안 지켜진다.</strong> 같은 내용이 지침에 이미 있었는데도 반복돼서 훅으로 옮겼습니다. 훅은 응답이 끝나는 순간을 잡으므로 잊어버릴 틈이 없습니다.</li>
 <li><strong>한 턴에 한 번만 막는다.</strong> Stop 훅이 받는 <code>stop_hook_active</code>가 참이면 통과시킵니다. 이게 없으면 AI가 같은 말을 되풀이하며 끝없이 막힙니다.</li>
@@ -356,7 +363,7 @@ export HOME=$HOME_BAK</code></pre></div>
 <li><strong>설명만 한 문장은 잡지 않는다.</strong> 「이런 경우에는 사용자께 먼저 여쭙니다」처럼 방침을 설명한 문장은 부탁이 아닙니다. 그래서 실제 부탁은 굵은 「사용자 할 일」 줄로 쓰게 지침에서 정했습니다.</li>
 <li><strong>훅이 고장 나도 작업은 멈추지 않게 한다.</strong> 어떤 예외든 <code>{}</code>(통과)로 끝냅니다. 점검 훅 때문에 밤새 돌던 작업이 멈추면 본말이 뒤바뀝니다.</li>
 </ul>
-<h2 id="10-한계">10. 한계</h2>
+<h2 id="11-한계">11. 한계</h2>
 <ul>
 <li>정규식으로 찾으므로 정해진 꼴을 벗어난 부탁은 놓칩니다. 그래서 1단계의 「할 일 줄」 형식이 중요합니다.</li>
 <li>훅은 「다시 생각할 기회」를 줄 뿐, 판단을 대신하지 않습니다. 점검표의 내용이 내 환경과 맞을수록 효과가 큽니다.</li>

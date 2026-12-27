@@ -336,10 +336,11 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <li>「Code」 화면 왼쪽 위 <strong>「새로 만들기」</strong>를 누릅니다.</li>
 <li>입력창 아래의 <strong>폴더 버튼</strong>(폴더 모양 옆에 폴더 이름이나 「처음부터 시작하기」)을 누르고 <strong>「폴더 열기」</strong>를 고릅니다.</li>
 <li><strong>3기 때 만든 <code>내창고</code> 폴더</strong>를 고릅니다. 보통 「문서」 폴더 안에 있습니다. <code>내창고</code>가 없으면 「문서」 안에 <code>내창고</code>라는 폴더를 새로 만들어 고릅니다.</li>
-<li>이 폴더를 믿어도 되는지 묻는 창이 나오면 <strong>허용</strong>을 누릅니다.</li>
+<li>이 폴더를 믿어도 되는지 묻는 창이 나오면 <strong>「작업 공간 신뢰」</strong>(앱 버전에 따라 「허용」)를 누릅니다.</li>
 </ol>
 <p>새로 만들 때마다 입력창 아래에 <strong>폴더 이름</strong>과 <strong>「로컬」</strong>이 보이는지 보고 시작합니다. 「로컬」은 AI가 내 컴퓨터에서 일한다는 뜻입니다. 앱 버전에 따라 「이 컴퓨터」라고 나옵니다.</p>
-<p><img alt="입력창 아래 폴더 버튼을 누른 메뉴. 최근 폴더 목록 아래에 폴더 열기가 있고, 맨 아래 줄에 이 컴퓨터와 폴더 이름이 보인다" src="../images/claude앱_준비/02_폴더_열기.png" /></p>
+<p><img alt="입력창 아래 폴더 버튼을 누른 메뉴. 폴더 열기 아래에 최근 폴더 목록이 있고, 폴더 버튼 옆에 로컬이 보인다" src="../images/claude앱_준비/02_폴더_열기.png" /></p>
+<p><a id="ready-bypass"></a></p>
 <h3 id="⑧-설정에서-권한-우회-모드-허용-켜기">⑧ 설정에서 「권한 우회 모드 허용」 켜기</h3>
 <p>1단계에서 쓸 「권한 무시」를 미리 쓸 수 있게 해 두는 스위치입니다.</p>
 <ol>
@@ -523,11 +524,11 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 </tr>
 <tr>
 <td>자동</td>
-<td>앱이 보기에 안전한 일은 묻지 않고, 아니면 묻습니다</td>
+<td>위험이 낮다고 판단한 일은 묻지 않고 진행하고, 위험하다고 판단한 일은 막습니다. 상황에 따라 확인을 요청할 수 있습니다.</td>
 </tr>
 <tr>
 <td>편집 수락</td>
-<td>파일 고치기는 묻지 않고, 명령 실행은 묻습니다</td>
+<td>작업 폴더의 파일을 고치거나 지우는 일은 묻지 않습니다. 다른 명령은 권한 설정에 따라 확인합니다.</td>
 </tr>
 <tr>
 <td>계획</td>
@@ -552,7 +553,7 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <li>AI가 원하지 않는 일을 하려 하면 입력창 옆 <strong>정지(■) 버튼</strong>을 누르거나 「멈춰. 그건 하지 마」라고 씁니다.</li>
 </ul>
 </blockquote>
-<p><strong>① 「권한 무시」 고르기.</strong> 「새로 만들기」를 누르고 폴더가 <code>내창고</code>인지 봅니다. 입력창 왼쪽 아래 <strong><code>+</code> 버튼 → 「권한 모드」 → 「권한 무시」</strong>를 고릅니다. 앱 버전에 따라 입력창 아래 오른쪽의 <strong>권한 버튼</strong>을 눌러 고르기도 합니다. 흐리게 보이거나 없으면 <a href="#ready">먼저 준비하기 ⑧</a>이 안 된 것입니다.</p>
+<p><strong>① 「권한 무시」 고르기.</strong> 「새로 만들기」를 누르고 폴더가 <code>내창고</code>인지 봅니다. 입력창 왼쪽 아래 <strong><code>+</code> 버튼 → 「권한 모드」 → 「권한 무시」</strong>를 고릅니다. 앱 버전에 따라 입력창 아래 오른쪽의 <strong>권한 버튼</strong>을 눌러 고르기도 합니다. 흐리게 보이거나 없으면 <a href="#ready-bypass">먼저 준비하기 ⑧</a>이 안 된 것입니다.</p>
 <p><strong>② 「모든 권한을 우회할까요?」 창이 뜨면 「권한 건너뛰기」를 누릅니다.</strong> 폴더마다 처음 한 번만 묻습니다. 그러면 입력창 아래 모델 이름 옆에 <strong>「권한 무시」</strong> 표시가 붙습니다.</p>
 <p><strong>한 번 고르면 그 폴더에서는 계속 「권한 무시」입니다.</strong> 「새로 만들기」를 눌러도, 앱을 껐다 켜도 그대로입니다. 다른 폴더를 처음 열면 「자동」으로 시작하니, 그 폴더에서도 한 번 골라 줍니다. 4기 실습은 일 하나마다 「문서」 안에 새 폴더를 만들어 하는 일이 많습니다. 새 폴더를 처음 열 때마다 한 번씩 골라 주면 됩니다.</p>
 <blockquote>
@@ -563,8 +564,8 @@ details.toc-m ol,nav.toc ol{padding-left:0;list-style:none;margin:8px 0}details.
 <p><strong>무엇이 바뀌나</strong> — 내 규칙 파일(<code>CLAUDE.md</code>)에 「멈출 곳」을 더합니다. 그리고 설정 파일(<code>settings.json</code>)에 기록을 100년(36500일) 동안 지우지 말라는 한 줄을 넣습니다. 두 파일 모두 이미 있으면 고치기 전에 사본(.bak)을 남깁니다.</p>
 <div class="prompt"><button type="button" class="copy">문장 복사</button><span role="status" class="copy-status"></span><pre><code class="language-text">「권한 무시」로 일할 때도 되돌리기 어려운 일 앞에서는 멈추도록 규칙을 적고, 작업 기록이 저절로 지워지지 않게 설정해 줘. 나는 컴퓨터를 잘 모르니까 쉬운 한국어로 짧게 알려 줘.
 1. 내 전역 지침 파일(Windows는 %USERPROFILE%\.claude\CLAUDE.md, Mac은 ~/.claude/CLAUDE.md)을 찾아 줘. 없으면 새로 만들어.
-2. 이미 있으면 같은 폴더에 날짜를 붙인 이름(CLAUDE.md.bak-오늘날짜)으로 사본을 먼저 만들고, 원래 내용은 그대로 둔 채 맨 끝에 아래 [멈출 곳] 부분을 덧붙여 줘. 같은 제목이 이미 있으면 그 부분만 바꿔.
-3. 내 설정 파일(Windows는 %USERPROFILE%\.claude\settings.json, Mac은 ~/.claude/settings.json)에 &quot;cleanupPeriodDays&quot;: 36500 을 넣어 줘. 작업 기록과 되감기용 사본을 100년 동안 지우지 말라는 뜻이야. 파일이 없으면 이 설정만 넣어 새로 만들어. 이미 있으면 날짜를 붙인 이름(settings.json.bak-오늘날짜)으로 사본을 먼저 만들고, 다른 설정은 그대로 둬.
+2. 이미 있으면 같은 폴더에 날짜를 붙인 이름(CLAUDE.md.bak-오늘날짜)으로 사본을 먼저 만들어. 같은 이름의 사본이 있으면 이름 끝에 -2, -3처럼 비어 있는 번호를 붙이고 기존 사본은 그대로 둬. 원래 내용은 그대로 둔 채 맨 끝에 아래 [멈출 곳] 부분을 덧붙여 줘. 같은 제목이 이미 있으면 그 부분만 바꿔.
+3. 내 설정 파일(Windows는 %USERPROFILE%\.claude\settings.json, Mac은 ~/.claude/settings.json)에 &quot;cleanupPeriodDays&quot;: 36500 을 넣어 줘. 작업 기록과 되감기용 사본을 100년 동안 지우지 말라는 뜻이야. 파일이 없으면 이 설정만 넣어 새로 만들어. 이미 있으면 날짜를 붙인 이름(settings.json.bak-오늘날짜)으로 사본을 먼저 만들어. 같은 이름의 사본이 있으면 이름 끝에 -2, -3처럼 비어 있는 번호를 붙이고 기존 사본은 그대로 둬. 다른 설정은 그대로 둬.
 4. 설정 파일을 다시 읽어서 JSON 형식이 맞는지, 36500이 따옴표 없는 숫자로 들어갔는지 확인해 줘.
 5. 끝나면 어느 파일에 무엇을 넣었는지 보여 줘.
 
@@ -772,7 +773,7 @@ Log 'DONE'
    마. Claude 쪽에 이미 있는 것: 전역 지침 파일(Windows는 %USERPROFILE%\.claude\CLAUDE.md, Mac은 ~/.claude/CLAUDE.md)의 제목들과 스킬 폴더(Windows는 %USERPROFILE%\.claude\skills, Mac은 ~/.claude/skills)의 스킬 이름.
 2. 표를 보여 주고, 내가 「좋아」라고 할 때까지 기다려.
 3. 내가 좋다고 하면 이렇게 옮겨 줘.
-   가. 전역 지침: Claude 전역 지침 파일의 날짜를 붙인 .bak 사본을 먼저 만들어. 원래 내용은 그대로 두고, 맨 아래에 「## 3기 ChatGPT 앱에서 옮긴 규칙」 제목을 달고 ChatGPT 전역 지침의 규칙을 옮겨 적어. 이미 Claude 쪽에 있는 규칙(멈출 곳, Aside 규칙)과 겹치는 것은 한 번만 남겨. ChatGPT 앱에만 맞는 말은 Claude 앱에 맞게 바꿔. 예: .codex 경로는 .claude 경로로, 「Codex」는 「Claude」로. 뜻은 바꾸지 마.
+   가. 전역 지침: Claude 전역 지침 파일의 날짜를 붙인 .bak 사본을 먼저 만들어. 같은 이름의 사본이 있으면 이름 끝에 -2, -3처럼 비어 있는 번호를 붙이고 기존 사본은 그대로 둬. 원래 내용은 그대로 두고, 맨 아래에 「## 3기 ChatGPT 앱에서 옮긴 규칙」 제목을 달고 ChatGPT 전역 지침의 규칙을 옮겨 적어. 이미 Claude 쪽에 있는 규칙(멈출 곳, Aside 규칙)과 겹치는 것은 한 번만 남겨. ChatGPT 앱에만 맞는 말은 Claude 앱에 맞게 바꿔. 예: .codex 경로는 .claude 경로로, 「Codex」는 「Claude」로. 뜻은 바꾸지 마.
    나. 스킬: 스킬 폴더를 폴더째 Claude 스킬 폴더로 복사해. Claude 쪽에 같은 이름이 있으면 덮어쓰지 말고 건너뛰고 알려 줘. 복사한 SKILL.md 안에 .codex 나 .agents 경로가 있으면 Claude 쪽 경로로 고쳐. 원래 스킬은 그대로 둬.
    다. 내창고: 폴더는 옮기지 말고 그 자리에 둬. 내창고 안에 AGENTS.md 가 있고 CLAUDE.md 가 없으면, CLAUDE.md 를 새로 만들어 첫 줄에 @AGENTS.md 한 줄만 적어. 그러면 Claude도 ChatGPT 앱과 같은 내창고 규칙을 읽어.
    라. 전역 지침에 「내 일을 맡을 때 내창고를 먼저 읽는다」는 규칙이 없으면 덧붙여 줘. [내창고 경로]는 실제 경로로 바꿔.
@@ -895,12 +896,12 @@ Log 'DONE'
 <h3 id="②-잠들지-않게">② 잠들지 않게</h3>
 <p>컴퓨터가 잠들면 집에서 접속할 수 없습니다.</p>
 <ol>
-<li>같은 「Code」 설정을 더 내려 <strong>「절전 모드」</strong> 칸의 <strong>「Remote Control 사용을 위해 이 컴퓨터를 절전 모드로 전환하지 않음」</strong>을 켭니다. 「추천」이라고 붙은 스위치입니다. ①의 3번을 켜야(목록이면 「둘 다」 하는 것을 골라야) 누를 수 있습니다.</li>
+<li>같은 「Code」 설정을 더 내려 <strong>「절전 모드」</strong> 칸의 <strong>「Remote Control 사용을 위해 이 컴퓨터를 절전 모드로 전환하지 않음」</strong>을 켭니다. ①의 3번을 켜야(목록이면 「둘 다」 하는 것을 골라야) 누를 수 있습니다.</li>
 <li><strong>노트북이면</strong> 전원을 꽂고, 퇴근할 때 <strong>덮개를 열어 둡니다.</strong> 덮개를 닫으면 이 설정이 있어도 잠듭니다.</li>
 <li>퇴근할 때 <strong>Claude 앱을 끄지 않고</strong> 나옵니다. 컴퓨터도 끄지 않습니다.</li>
 <li>집에서 접속이 자꾸 끊기면, Claude에게 <strong>「전원이 연결돼 있을 때 이 컴퓨터가 절전 모드로 들어가지 않게 설정해 줘. 바꾸기 전 값과 바꾼 값을 쉬운 말로 알려 줘」</strong>라고 보냅니다. Windows는 Claude가 전원 설정의 「절전 모드로 전환」을 「안 함」으로 바꿉니다. 3기 7주차 안내서 준비 ③을 Claude가 대신 하는 것입니다.</li>
 </ol>
-<p><img alt="설정의 Code 화면, 절전 모드 칸. Claude가 작업하는 동안 컴퓨터 절전 모드 방지, 배터리 전원 사용 시 절전 모드 방지, 그리고 추천 표시가 붙은 Remote Control 사용을 위해 이 컴퓨터를 절전 모드로 전환하지 않음 스위치가 켜져 있다" src="../images/claude앱_이사하기/RemoteControl_절전.png" /></p>
+<p><img alt="설정의 Code 화면, 절전 모드 칸. Claude가 작업하는 동안 컴퓨터 절전 모드 방지, 배터리 전원 사용 시 절전 모드 방지, 그리고 Remote Control 사용을 위해 이 컴퓨터를 절전 모드로 전환하지 않음 스위치가 켜져 있다" src="../images/claude앱_이사하기/RemoteControl_절전.png" /></p>
 <h3 id="③-휴대폰으로-확인하기-오늘-모임에서">③ 휴대폰으로 확인하기 (오늘 모임에서)</h3>
 <p><strong>컴퓨터에서 시작한 작업을 휴대폰에서 이어 보기</strong></p>
 <ol>
@@ -1132,7 +1133,7 @@ Log 'DONE'
 <li>화면이 영어면 내 이름 → 「Language」 → 한국어.</li>
 <li>내 이름 → 설정 → <strong>「개인정보보호」</strong>에서 「AI 모델 개선 돕기」를 끕니다.</li>
 <li>설정 → <strong>「기능」</strong>에서 <strong>「파일 생성 및 편집」</strong>을 켭니다. 엑셀, 워드, 파워포인트, PDF 파일을 만들고 스킬을 쓰는 데 필요합니다.</li>
-<li>설정 → <strong>「내 Claude」</strong>의 「메모리」 칸에서 <strong>「채팅 검색 및 참조」</strong>와 <strong>「채팅 및 세션에서 메모리 생성」</strong>을 켭니다. Claude가 대화에서 알게 된 나를 기억해 다음 대화에 씁니다. 「민감한 주제를 메모리에 포함」은 꺼 둡니다.</li>
+<li>설정 → <strong>「내 Claude」</strong>의 「메모리」 칸에서 <strong>「채팅 검색 및 참조」</strong>와 <strong>「채팅 및 세션에서 메모리 생성」</strong>(화면에 따라 「채팅에서 메모리 생성」)을 켭니다. Claude가 대화에서 알게 된 나를 기억해 다음 대화에 씁니다. 「민감한 주제를 메모리에 포함」은 꺼 둡니다.</li>
 <li>모델은 입력창 아래에서 <strong>Sonnet</strong>으로 고릅니다.</li>
 </ol>
 <p><a id="web1"></a></p>
@@ -1305,7 +1306,7 @@ Log 'DONE'
 </tr>
 <tr>
 <td>「권한 무시」가 흐리게 보입니다</td>
-<td>설정 → Code → 로컬 개발의 「권한 우회 모드 허용」을 켭니다(<a href="#ready">먼저 준비하기 ⑧</a>)</td>
+<td>설정 → Code → 로컬 개발의 「권한 우회 모드 허용」을 켭니다(<a href="#ready-bypass">먼저 준비하기 ⑧</a>)</td>
 </tr>
 <tr>
 <td>새로 만들 때 「권한 무시」 표시가 없습니다</td>
@@ -1369,7 +1370,7 @@ Log 'DONE'
 </tr>
 <tr>
 <td>7단계 검수 답의 한글이 깨져 나옵니다</td>
-<td>「검수 명령을 .cmd 파일에 넣어 실행하고, 검수부탁.txt 를 BOM 없는 UTF-8 로 다시 써서 한 번 더 해 줘」라고 보냅니다</td>
+<td>「검수 명령을 .cmd 파일에 넣어 실행하고, 부탁.txt를 BOM 없는 UTF-8 로 다시 써서 한 번 더 해 줘」라고 보냅니다</td>
 </tr>
 <tr>
 <td>「메모리」 칸에 「다른 AI 제공업체에서 메모리 가져오기」가 없습니다</td>
@@ -1535,7 +1536,7 @@ Log 'DONE'
 </tr>
 </tbody>
 </table></div>
-<p><img alt="예약 작업의 고급 설정에서 이 컴퓨터에서만 스위치를 켠 모습" src="../../3기/실습/images/9주차_스킬과예약/schedule_dialog_this_computer_on.png" /></p>
+<p><img alt="Claude Code의 예약 화면에서 이 컴퓨터에서만을 켠 모습. 아래에 로컬 폴더 칸이 있다" src="../../3기/실습/images/9주차_스킬과예약/claude_code_schedule_this_computer.png" /></p>
 <h3 id="지침은-어디에-두나">지침은 어디에 두나</h3>
 <div class="tablewrap"><table>
 <thead>

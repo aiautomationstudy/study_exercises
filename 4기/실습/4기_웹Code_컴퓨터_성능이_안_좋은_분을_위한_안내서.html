@@ -567,7 +567,7 @@ document.querySelectorAll('.copy').forEach(button=>button.addEventListener('clic
  catch{const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);status.textContent='문장을 골라 두었어요. Ctrl+C(Mac은 Cmd+C)로 복사하세요.';}
 }));
 // 확인 칸은 이 컴퓨터의 브라우저에 기억한다
-document.querySelectorAll('ul.checks input').forEach((c,i)=>{const k='g4p1-check-'+i;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',()=>localStorage.setItem(k,c.checked?'1':'0'));});
+document.querySelectorAll('ul.checks input').forEach((c,i)=>{const k='g4webcode-check-'+i;c.checked=localStorage.getItem(k)==='1';c.addEventListener('change',()=>localStorage.setItem(k,c.checked?'1':'0'));});
 // 지금 읽는 곳을 목차에 표시
 const links=[...document.querySelectorAll('nav.toc a')], heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
 const mark=()=>{let cur=heads[0];for(const h of heads){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.classList.toggle('on',cur&&decodeURIComponent(a.hash.slice(1))===cur.id));};
